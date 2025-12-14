@@ -31,7 +31,7 @@ export default function Sidebar({ isOpen, onToggle }) {
       <nav className="flex-1 px-3 py-5 space-y-2">
         <SidebarItem label="Dashboard" to="/dashboard" />
         <SidebarItem label="AddStudent" to="/addstudent" />
-        <SidebarItem label="Classes" to="/classes" />
+        <SidebarItem label="AddClass" to="/addclass" />
         <SidebarItem label="Attendance" to="/attendance" />
         <SidebarItem label="Reports" to="/reports" />
       </nav>

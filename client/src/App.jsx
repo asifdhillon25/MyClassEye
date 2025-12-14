@@ -1,5 +1,8 @@
 import "./App.css";
 import React from "react";
+import Login from "../src/pages/Login";
+import Dashboard from "../src/pages/Dashboard";
+import AddStudent from "../src/pages/AddStudent";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 
 import Home from "./pages/Home";
@@ -23,6 +26,8 @@ export default function App() {
           path: "/", // Home page
           element: <Home />,
         },
+        { path: "dashboard", element: <Dashboard /> },
+        { path: "addstudent", element: <AddStudent /> },
 
         // Add more pages here as children to use MainLayout
       ],

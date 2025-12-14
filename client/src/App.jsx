@@ -3,8 +3,7 @@ import React from "react";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 
 import Home from "./pages/Home";
-import Login from "./pages/Login";
-import AddStudent from "./pages/AddStudent";
+
 import MainLayout from "./layout/MainLayout";
 
 export default function App() {
@@ -24,10 +23,8 @@ export default function App() {
           path: "/", // Home page
           element: <Home />,
         },
-        {
-          path: "/add-student", // Add Student page
-          element: <AddStudent />,
-        },
+
+        // Add more pages here as children to use MainLayout
       ],
     },
   ]);

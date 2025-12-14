@@ -28,11 +28,7 @@ const AddStudent = () => {
     setMessage("");
 
     try {
-      const res = await axios.post(
-        "http://localhost:5000/api/students", // backend route
-        formData
-      );
-
+      await axios.post("http://localhost:5000/api/students", formData);
       setMessage("Student added successfully ✅");
       setFormData({
         student_id: "",
@@ -51,88 +47,53 @@ const AddStudent = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
-      <div className="bg-white p-8 rounded-xl shadow-md w-full max-w-lg">
-        <h2 className="text-2xl font-bold mb-6 text-center">Add Student</h2>
+    <div className="min-h-screen flex items-center justify-center bg-light-background dark:bg-dark-background px-4">
+      <div className="w-full max-w-lg bg-light-surface dark:bg-dark-surface p-8 rounded-xl shadow-lg border border-light-border dark:border-dark-border">
+        <h2 className="text-2xl font-bold mb-6 text-center text-light-textPrimary dark:text-dark-textPrimary">
+          Add Student
+        </h2>
 
         {message && (
-          <p className="mb-4 text-center text-sm text-blue-600">{message}</p>
+          <p className="mb-4 text-center text-sm text-light-accent dark:text-dark-accent">
+            {message}
+          </p>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
-          <input
-            type="text"
-            name="student_id"
-            placeholder="Student ID"
-            value={formData.student_id}
-            onChange={handleChange}
-            required
-            className="w-full p-2 border rounded"
-          />
-
-          <input
-            type="text"
-            name="name"
-            placeholder="Name"
-            value={formData.name}
-            onChange={handleChange}
-            required
-            className="w-full p-2 border rounded"
-          />
-
-          <input
-            type="text"
-            name="roll_no"
-            placeholder="Roll No"
-            value={formData.roll_no}
-            onChange={handleChange}
-            required
-            className="w-full p-2 border rounded"
-          />
-
-          <input
-            type="email"
-            name="email"
-            placeholder="Email"
-            value={formData.email}
-            onChange={handleChange}
-            required
-            className="w-full p-2 border rounded"
-          />
-
-          <input
-            type="text"
-            name="department"
-            placeholder="Department"
-            value={formData.department}
-            onChange={handleChange}
-            required
-            className="w-full p-2 border rounded"
-          />
-
-          <input
-            type="number"
-            name="year"
-            placeholder="Year"
-            value={formData.year}
-            onChange={handleChange}
-            required
-            className="w-full p-2 border rounded"
-          />
-
-          <input
-            type="text"
-            name="photo_url"
-            placeholder="Photo URL (optional)"
-            value={formData.photo_url}
-            onChange={handleChange}
-            className="w-full p-2 border rounded"
-          />
+          {[
+            { name: "student_id", placeholder: "Student ID", type: "text" },
+            { name: "name", placeholder: "Name", type: "text" },
+            { name: "roll_no", placeholder: "Roll No", type: "text" },
+            { name: "email", placeholder: "Email", type: "email" },
+            { name: "department", placeholder: "Department", type: "text" },
+            { name: "year", placeholder: "Year", type: "number" },
+            { name: "photo_url", placeholder: "Photo URL (optional)", type: "text" },
+          ].map(({ name, placeholder, type }) => (
+            <input
+              key={name}
+              type={type}
+              name={name}
+              placeholder={placeholder}
+              value={formData[name]}
+              onChange={handleChange}
+              required={name !== "photo_url"}
+              className="w-full px-3 py-2 rounded-lg border
+                bg-light-surface dark:bg-dark-surface
+                text-light-textPrimary dark:text-dark-textPrimary
+                border-light-border dark:border-dark-border
+                placeholder-light-textMuted dark:placeholder-dark-textMuted
+                focus:outline-none focus:ring-2
+                focus:ring-light-primary dark:focus:ring-dark-primary"
+            />
+          ))}
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 transition"
+            className="w-full py-2 rounded-lg font-semibold text-white
+              bg-light-primary dark:bg-dark-primary
+              hover:bg-light-primaryHover dark:hover:bg-dark-primaryHover
+              transition disabled:opacity-60"
           >
             {loading ? "Saving..." : "Add Student"}
           </button>

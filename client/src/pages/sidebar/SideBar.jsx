@@ -1,5 +1,5 @@
 import React from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link , NavLink } from "react-router-dom";
 
 export default function Sidebar({ isOpen, onToggle }) {
   return (
@@ -19,22 +19,18 @@ export default function Sidebar({ isOpen, onToggle }) {
           </span>
         </div>
 
-        <button
-          onClick={onToggle}
-          className="text-light-textSecondary dark:text-dark-textSecondary hover:text-light-textPrimary dark:hover:text-dark-textPrimary transition"
-        >
-          ✕
-        </button>
+        
       </div>
 
       {/* Navigation */}
-      <nav className="flex-1 px-3 py-5 space-y-2">
-        <SidebarItem label="Dashboard" to="/dashboard" />
-        <SidebarItem label="AddStudent" to="/addstudent" />
-        <SidebarItem label="Classes" to="/classes" />
-        <SidebarItem label="Attendance" to="/attendance" />
-        <SidebarItem label="Reports" to="/reports" />
-      </nav>
+     <nav className="flex-1 px-3 py-5 space-y-2">
+  <SidebarItem label="Dashboard" to="/dashboard" />
+  <SidebarItem label="AddStudent" to="/addstudent" />
+  <SidebarItem label="Classes" to="/classes" />
+  <SidebarItem label="Attendance" to="/attendance" />
+  <SidebarItem label="Reports" to="/reports" />
+</nav>
+
 
       {/* Footer / Settings */}
       <div className="px-3 py-4 border-t border-light-border dark:border-dark-border flex flex-col gap-2">
@@ -45,6 +41,7 @@ export default function Sidebar({ isOpen, onToggle }) {
     </aside>
   );
 }
+
 
 function SidebarItem({ label, to }) {
   return (
@@ -63,6 +60,8 @@ function SidebarItem({ label, to }) {
     </NavLink>
   );
 }
+
+
 
 // SidebarLink uses react-router-dom's Link
 function SidebarLink({ label, to }) {

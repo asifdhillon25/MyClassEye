@@ -1,5 +1,5 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link , NavLink } from "react-router-dom";
 
 export default function Sidebar({ isOpen, onToggle }) {
   return (
@@ -28,13 +28,14 @@ export default function Sidebar({ isOpen, onToggle }) {
       </div>
 
       {/* Navigation */}
-      <nav className="flex-1 px-3 py-5 space-y-2">
-        <SidebarItem label="Dashboard" active />
-        <SidebarItem label="Students" />
-        <SidebarItem label="Classes" />
-        <SidebarItem label="Attendance" />
-        <SidebarItem label="Reports" />
-      </nav>
+     <nav className="flex-1 px-3 py-5 space-y-2">
+  <SidebarItem label="Dashboard" to="/dashboard" />
+  <SidebarItem label="Students" to="/students" />
+  <SidebarItem label="Classes" to="/classes" />
+  <SidebarItem label="Attendance" to="/attendance" />
+  <SidebarItem label="Reports" to="/reports" />
+</nav>
+
 
       {/* Footer / Settings */}
       <div className="px-3 py-4 border-t border-light-border dark:border-dark-border flex flex-col gap-2">
@@ -46,19 +47,26 @@ export default function Sidebar({ isOpen, onToggle }) {
   );
 }
 
-function SidebarItem({ label, active }) {
+
+function SidebarItem({ label, to }) {
   return (
-    <div
-      className={`px-4 py-3 rounded-lg cursor-pointer text-sm font-medium transition-all duration-200
-        ${active
-          ? "bg-light-accentSoft dark:bg-dark-accentSoft text-light-accent dark:text-dark-accent font-semibold"
-          : "text-light-textSecondary dark:text-dark-textSecondary hover:bg-light-surfaceMuted dark:hover:bg-dark-surfaceMuted hover:text-light-textPrimary dark:hover:text-dark-textPrimary"
-        }`}
+    <NavLink
+      to={to}
+      className={({ isActive }) =>
+        `block px-4 py-3 rounded-lg cursor-pointer text-sm font-medium transition-all duration-200
+        ${
+          isActive
+            ? "bg-light-accentSoft dark:bg-dark-accentSoft text-light-accent dark:text-dark-accent font-semibold"
+            : "text-light-textSecondary dark:text-dark-textSecondary hover:bg-light-surfaceMuted dark:hover:bg-dark-surfaceMuted hover:text-light-textPrimary dark:hover:text-dark-textPrimary"
+        }`
+      }
     >
       {label}
-    </div>
+    </NavLink>
   );
 }
+
+
 
 // SidebarLink uses react-router-dom's Link
 function SidebarLink({ label, to }) {

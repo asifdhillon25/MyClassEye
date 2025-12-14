@@ -1,7 +1,7 @@
 import "./App.css";
 import React from "react";
 import Home from "./pages/Home";
-
+import Dashboard from "./pages/Dashboard";
 import MainLayout from "./layout/MainLayout";
 import Login from "./pages/Login";
 
@@ -23,7 +23,9 @@ export default function App() {
           path: "/", // Home page
           element: <Home />,
         },
-       
+       {path: "dashboard", // Dashboard page
+        element: <Dashboard />,
+       },
         // Add more pages here as children to use MainLayout
       ],
     },

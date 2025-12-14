@@ -5,6 +5,9 @@ import Dashboard from "../src/pages/Dashboard";
 import AddStudent from "../src/pages/AddStudent";
 import StudentReports from "./pages/StudentReports";
 import SearchStudents from "./pages/SearchStudents";
+import AddClass from "../src/pages/AddClass.jsx";
+import Attendance from "../src/pages/Attendance.jsx";
+
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 
 import Home from "./pages/Home";
@@ -32,6 +35,8 @@ export default function App() {
         { path: "addstudent", element: <AddStudent /> },
         {path: "searchstudents", element: <SearchStudents />},
         {path: "reports", element: <StudentReports />},
+        { path: "addclass", element: <AddClass /> },
+        { path: "attendance", element: <Attendance /> },
 
         // Add more pages here as children to use MainLayout
       ],

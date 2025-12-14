@@ -29,6 +29,7 @@ export default function Sidebar({ isOpen, onToggle }) {
   <SidebarItem label="Classes" to="/classes" />
   <SidebarItem label="Attendance" to="/attendance" />
   <SidebarItem label="Reports" to="/reports" />
+  <SidebarItem label="Search Students" to="/searchstudents" />
 </nav>
 
 

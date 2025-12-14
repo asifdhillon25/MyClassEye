@@ -50,9 +50,10 @@ function SidebarItem({ label, active }) {
   return (
     <div
       className={`px-4 py-3 rounded-lg cursor-pointer text-sm font-medium transition-all duration-200
-        ${active
-          ? "bg-light-accentSoft dark:bg-dark-accentSoft text-light-accent dark:text-dark-accent font-semibold"
-          : "text-light-textSecondary dark:text-dark-textSecondary hover:bg-light-surfaceMuted dark:hover:bg-dark-surfaceMuted hover:text-light-textPrimary dark:hover:text-dark-textPrimary"
+        ${
+          active
+            ? "bg-light-accentSoft dark:bg-dark-accentSoft text-light-accent dark:text-dark-accent font-semibold"
+            : "text-light-textSecondary dark:text-dark-textSecondary hover:bg-light-surfaceMuted dark:hover:bg-dark-surfaceMuted hover:text-light-textPrimary dark:hover:text-dark-textPrimary"
         }`}
     >
       {label}

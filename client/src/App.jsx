@@ -1,19 +1,20 @@
 import "./App.css";
 import React from "react";
-import Home from "./pages/Home";
-
-import MainLayout from "./layout/MainLayout";
-import Login from "./pages/Login";
-
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
+
+import Home from "./pages/Home";
+import Login from "./pages/Login";
+import AddStudent from "./pages/AddStudent";
+import MainLayout from "./layout/MainLayout";
 
 export default function App() {
   const router = createBrowserRouter([
-    // Standalone login route
+    // Standalone login route (no layout)
     {
       path: "/login",
       element: <Login />,
     },
+
     // Routes wrapped with MainLayout
     {
       path: "/",
@@ -23,8 +24,10 @@ export default function App() {
           path: "/", // Home page
           element: <Home />,
         },
-       
-        // Add more pages here as children to use MainLayout
+        {
+          path: "/add-student", // Add Student page
+          element: <AddStudent />,
+        },
       ],
     },
   ]);

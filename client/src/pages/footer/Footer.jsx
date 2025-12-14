@@ -1,6 +1,6 @@
-import React from 'react';
-import { FaPhoneAlt, FaInstagram, FaEnvelope } from 'react-icons/fa'; // Import icons for phone, Instagram, and email
-import logo from '../../assets/SVG/Asset 1.svg'; // Adjust the path based on where your logo is stored
+import React from "react";
+import { FaPhoneAlt, FaInstagram, FaEnvelope } from "react-icons/fa"; // Import icons for phone, Instagram, and email
+import logo from "../../assets/SVG/Asset 1.svg"; // Adjust the path based on where your logo is stored
 
 function Footer() {
   return (
@@ -22,10 +22,14 @@ function Footer() {
               {/* Phone Number */}
               <div className="flex items-center space-x-2">
                 <FaPhoneAlt className="text-xl text-light-accent dark:text-dark-accent" />
-                <a href="https://wa.me/+923414152012" target="_blank" rel="noopener noreferrer" className="font-semibold text-lg hover:text-light-accent dark:hover:text-dark-accent">
-                +923414152012
+                <a
+                  href="https://wa.me/+923414152012"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-lg hover:text-light-accent dark:hover:text-dark-accent"
+                >
+                  +923414152012
                 </a>
-                
               </div>
 
               {/* Instagram ID
@@ -39,8 +43,11 @@ function Footer() {
               {/* Email */}
               <div className="flex items-center space-x-2">
                 <FaEnvelope className="text-xl text-light-accent dark:text-dark-accent" />
-                <a href="mailto:tasktrek25@gmail.com" className="font-semibold text-lg hover:text-light-accent dark:hover:text-dark-accent">
-                  tasktrek25@gmail.com
+                <a
+                  href="mailto:tasktrek25@gmail.com"
+                  className="font-semibold text-lg hover:text-light-accent dark:hover:text-dark-accent"
+                >
+                  ClassEye@gmail.com
                 </a>
               </div>
             </div>
@@ -48,7 +55,9 @@ function Footer() {
         </div>
 
         {/* Bottom Text: Copyright */}
-        <p className="text-center mt-8">&copy; 2024 TaskTrek. All rights reserved.</p>
+        <p className="text-center mt-8">
+          &copy; 2025 ClassEye. All rights reserved.
+        </p>
       </div>
     </footer>
   );

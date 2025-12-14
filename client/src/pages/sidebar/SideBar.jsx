@@ -1,5 +1,5 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 
 export default function Sidebar({ isOpen, onToggle }) {
   return (
@@ -29,11 +29,11 @@ export default function Sidebar({ isOpen, onToggle }) {
 
       {/* Navigation */}
       <nav className="flex-1 px-3 py-5 space-y-2">
-        <SidebarItem label="Dashboard" active />
-        <SidebarItem label="Students" />
-        <SidebarItem label="Classes" />
-        <SidebarItem label="Attendance" />
-        <SidebarItem label="Reports" />
+        <SidebarItem label="Dashboard" to="/dashboard" />
+        <SidebarItem label="Students" to="/students" />
+        <SidebarItem label="Classes" to="/classes" />
+        <SidebarItem label="Attendance" to="/attendance" />
+        <SidebarItem label="Reports" to="/reports" />
       </nav>
 
       {/* Footer / Settings */}
@@ -46,18 +46,21 @@ export default function Sidebar({ isOpen, onToggle }) {
   );
 }
 
-function SidebarItem({ label, active }) {
+function SidebarItem({ label, to }) {
   return (
-    <div
-      className={`px-4 py-3 rounded-lg cursor-pointer text-sm font-medium transition-all duration-200
+    <NavLink
+      to={to}
+      className={({ isActive }) =>
+        `block px-4 py-3 rounded-lg cursor-pointer text-sm font-medium transition-all duration-200
         ${
-          active
+          isActive
             ? "bg-light-accentSoft dark:bg-dark-accentSoft text-light-accent dark:text-dark-accent font-semibold"
             : "text-light-textSecondary dark:text-dark-textSecondary hover:bg-light-surfaceMuted dark:hover:bg-dark-surfaceMuted hover:text-light-textPrimary dark:hover:text-dark-textPrimary"
-        }`}
+        }`
+      }
     >
       {label}
-    </div>
+    </NavLink>
   );
 }
 

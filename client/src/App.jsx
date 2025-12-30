@@ -1,51 +1,50 @@
 import "./App.css";
 import React from "react";
-import Login from "../src/pages/Login";
-import Dashboard from "../src/pages/Dashboard";
-import AddStudent from "../src/pages/AddStudent";
-import StudentReports from "./pages/StudentReports";
-import SearchStudents from "./pages/SearchStudents";
-import AddClass from "../src/pages/AddClass.jsx";
-import Attendance from "../src/pages/Attendance.jsx";
-
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 
-import Home from "./pages/Home";
-import UserType from "./pages/UserType";  // ADD THIS IMPORT
-
+// Import pages
+import LandingPage from "./pages/LandingPage";
+import Login from "./pages/Login";
+import StudentDashboard from "./pages/StudentDashboard";
+import TeacherDashboard from "./pages/TeacherDashboard";
+import ParentDashboard from "./pages/ParentDashboard";
+import AddStudent from "./pages/AddStudent";
+import SearchStudents from "./pages/SearchStudents";
+import AddClass from "./pages/AddClass";
+import Attendance from "./pages/Attendance";
+import StudentReports from "./pages/StudentReports";
 import MainLayout from "./layout/MainLayout";
 
 export default function App() {
   const router = createBrowserRouter([
-    // Standalone login route (no layout)
+    // Public page (no sidebar)
     {
-      path: "/login",
+      path: "/",
+      element: <LandingPage />,
+    },
+
+    // Login route (no sidebar)
+    {
+      path: "/login/:role",
       element: <Login />,
     },
 
-    // ADD THIS ROUTE - User Type Selection
+    // App pages (with sidebar) - ALL start with /app
     {
-      path: "/user-type",
-      element: <UserType />,
-    },
-
-    // Routes wrapped with MainLayout
-    {
-      path: "/",
+      path: "/app",
       element: <MainLayout />,
       children: [
-        {
-          path: "/", // Home page
-          element: <Home />,
-        },
-        { path: "dashboard", element: <Dashboard /> },
+        // Role-specific dashboards
+        { path: "student", element: <StudentDashboard /> },
+        { path: "teacher", element: <TeacherDashboard /> },
+        { path: "parent", element: <ParentDashboard /> },
+        
+        // Shared features (accessible from all roles)
         { path: "addstudent", element: <AddStudent /> },
-        {path: "searchstudents", element: <SearchStudents />},
-        {path: "reports", element: <StudentReports />},
+        { path: "searchstudents", element: <SearchStudents /> },
         { path: "addclass", element: <AddClass /> },
         { path: "attendance", element: <Attendance /> },
-
-        // Add more pages here as children to use MainLayout
+        { path: "reports", element: <StudentReports /> },
       ],
     },
   ]);

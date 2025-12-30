@@ -1,5 +1,16 @@
 import React from "react";
-import { Link , NavLink } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
+import { 
+  FaHome,
+  FaTachometerAlt,
+  FaUserGraduate,
+  FaChalkboardTeacher,
+  FaCalendarCheck,
+  FaChartBar,
+  FaSearch,
+  FaCog,
+  FaSignInAlt
+} from "react-icons/fa";
 
 export default function Sidebar({ isOpen, onToggle }) {
   return (
@@ -11,68 +22,94 @@ export default function Sidebar({ isOpen, onToggle }) {
       {/* Header / Brand */}
       <div className="flex items-center justify-between px-5 py-4 border-b border-light-border dark:border-dark-border">
         <div className="flex items-center gap-3">
-          <div className="h-10 w-10 rounded-lg bg-brand-teal text-white flex items-center justify-center font-bold shadow">
+          <div className="h-10 w-10 rounded-lg bg-gradient-to-r from-brand-teal to-brand-navy text-white flex items-center justify-center font-bold shadow">
             CE
           </div>
           <span className="text-lg font-semibold text-light-textPrimary dark:text-dark-textPrimary">
             ClassEye
           </span>
         </div>
-
-        
       </div>
 
       {/* Navigation */}
-     <nav className="flex-1 px-3 py-5 space-y-2">
-  <SidebarItem label="Dashboard" to="/dashboard" />
-  <SidebarItem label="AddStudent" to="/addstudent" />
-  <SidebarItem label="Classes" to="/addclass" />
-  <SidebarItem label="Attendance" to="/attendance" />
-  <SidebarItem label="Reports" to="/reports" />
-  <SidebarItem label="Search Students" to="/searchstudents" />
+<nav className="flex-1 px-3 py-5 space-y-2">
+  <SidebarItem 
+    label="Student Dashboard" 
+    to="/app/student" 
+    icon={<FaHome />}
+  />
+  <SidebarItem 
+    label="Add Student" 
+    to="/app/addstudent" 
+    icon={<FaUserGraduate />}
+  />
+  <SidebarItem 
+    label="Search Students" 
+    to="/app/searchstudents" 
+    icon={<FaSearch />}
+  />
+  <SidebarItem 
+    label="Classes" 
+    to="/app/addclass" 
+    icon={<FaChalkboardTeacher />}
+  />
+  <SidebarItem 
+    label="Attendance" 
+    to="/app/attendance" 
+    icon={<FaCalendarCheck />}
+  />
+  <SidebarItem 
+    label="Reports" 
+    to="/app/reports" 
+    icon={<FaChartBar />}
+  />
 </nav>
-
-     
-
       {/* Footer / Settings */}
       <div className="px-3 py-4 border-t border-light-border dark:border-dark-border flex flex-col gap-2">
-        <SidebarItem label="Settings" />
-        {/* Login Link */}
-        <SidebarLink label="Login" to="/login" />
+        <SidebarItem 
+          label="Settings" 
+          to="/app/settings" 
+          icon={<FaCog />}
+        />
+        {/* Login Link - Goes back to landing page */}
+        <SidebarLink 
+          label="Back to Home" 
+          to="/" 
+          icon={<FaSignInAlt />}
+        />
       </div>
     </aside>
   );
 }
 
-
-function SidebarItem({ label, to }) {
+function SidebarItem({ label, to, icon }) {
   return (
     <NavLink
       to={to}
       className={({ isActive }) =>
-        `block px-4 py-3 rounded-lg cursor-pointer text-sm font-medium transition-all duration-200
+        `flex items-center gap-3 px-4 py-3 rounded-lg cursor-pointer text-sm font-medium transition-all duration-200
         ${
           isActive
-            ? "bg-light-accentSoft dark:bg-dark-accentSoft text-light-accent dark:text-dark-accent font-semibold"
+            ? "bg-light-accentSoft dark:bg-dark-accentSoft text-brand-teal dark:text-dark-primary font-semibold"
             : "text-light-textSecondary dark:text-dark-textSecondary hover:bg-light-surfaceMuted dark:hover:bg-dark-surfaceMuted hover:text-light-textPrimary dark:hover:text-dark-textPrimary"
         }`
       }
     >
-      {label}
+      <span className="text-lg">{icon}</span>
+      <span>{label}</span>
     </NavLink>
   );
 }
 
-
-
 // SidebarLink uses react-router-dom's Link
-function SidebarLink({ label, to }) {
+function SidebarLink({ label, to, icon }) {
   return (
     <Link
       to={to}
-      className="px-4 py-3 rounded-lg cursor-pointer text-sm font-medium text-light-textSecondary dark:text-dark-textSecondary hover:bg-light-surfaceMuted dark:hover:bg-dark-surfaceMuted hover:text-light-textPrimary dark:hover:text-dark-textPrimary transition-all duration-200"
+      className="flex items-center gap-3 px-4 py-3 rounded-lg cursor-pointer text-sm font-medium text-light-textSecondary dark:text-dark-textSecondary hover:bg-light-surfaceMuted dark:hover:bg-dark-surfaceMuted hover:text-light-textPrimary dark:hover:text-dark-textPrimary transition-all duration-200"
     >
-      {label}
+      <span className="text-lg">{icon}</span>
+      <span>{label}</span>
     </Link>
   );
 }

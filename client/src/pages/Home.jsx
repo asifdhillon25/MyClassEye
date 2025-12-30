@@ -22,6 +22,12 @@ function Home() {
             Go to Dashboard
           </Link>
           <Link
+            to="/user-type"
+            className="inline-flex items-center justify-center px-6 py-3 text-base font-medium rounded-lg bg-brand-teal text-white hover:bg-light-primaryHover transition-colors shadow-soft"
+          >
+            Select User Type
+          </Link>
+          <Link
             to="/login"
             className="px-6 py-3 border border-brand-navy text-brand-navy dark:border-dark-accent dark:text-dark-textPrimary rounded-lg hover:bg-light-accentSoft dark:hover:bg-dark-accentSoft transition-colors"
           >

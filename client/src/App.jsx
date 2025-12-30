@@ -11,6 +11,7 @@ import Attendance from "../src/pages/Attendance.jsx";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 
 import Home from "./pages/Home";
+import UserType from "./pages/UserType";  // ADD THIS IMPORT
 
 import MainLayout from "./layout/MainLayout";
 
@@ -20,6 +21,12 @@ export default function App() {
     {
       path: "/login",
       element: <Login />,
+    },
+
+    // ADD THIS ROUTE - User Type Selection
+    {
+      path: "/user-type",
+      element: <UserType />,
     },
 
     // Routes wrapped with MainLayout

@@ -14,6 +14,7 @@ import AddClass from "./pages/AddClass";
 import Attendance from "./pages/Attendance";
 import StudentReports from "./pages/StudentReports";
 import MainLayout from "./layout/MainLayout";
+import Dashboard from "./pages/Dashboard";
 
 export default function App() {
   const router = createBrowserRouter([
@@ -38,6 +39,7 @@ export default function App() {
         { path: "student", element: <StudentDashboard /> },
         { path: "teacher", element: <TeacherDashboard /> },
         { path: "parent", element: <ParentDashboard /> },
+        { path: "dashboard", element: <Dashboard /> },
         
         // Shared features (accessible from all roles)
         { path: "addstudent", element: <AddStudent /> },

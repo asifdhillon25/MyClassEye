@@ -23,7 +23,7 @@ function Header({ onToggleSidebar }) {
         {/* Logo */}
         <div className="flex items-center space-x-3">
           <img src={logo} alt="Logo" className="h-10" />
-          <span className="font-semibold text-lg md:text-xl">University LMS</span>
+        
         </div>
 
         {/* Right Controls */}

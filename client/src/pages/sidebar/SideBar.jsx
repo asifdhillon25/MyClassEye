@@ -34,6 +34,11 @@ export default function Sidebar({ isOpen, onToggle }) {
       {/* Navigation */}
 <nav className="flex-1 px-3 py-5 space-y-2">
   <SidebarItem 
+    label="Dashboard" 
+    to="/app/dashboard" 
+    icon={<FaHome />}
+  />
+  <SidebarItem 
     label="Student Dashboard" 
     to="/app/student" 
     icon={<FaHome />}

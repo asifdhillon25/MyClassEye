@@ -16,6 +16,10 @@ function Login() {
     parent: {
       title: "Parent Login", 
       dashboardPath: "/app/parent"
+    },
+    admin: {
+      title: "Admin Login",
+      dashboardPath: "/app/admin"
     }
   };
 

@@ -25,7 +25,7 @@ export default function Sidebar({ isOpen, onToggle }) {
           <div className="h-10 w-10 rounded-lg bg-gradient-to-r from-brand-teal to-brand-navy text-white flex items-center justify-center font-bold shadow">
             CE
           </div>
-          <span className="text-lg font-semibold text-light-textPrimary dark:text-dark-textPrimary">
+          <span className="text-base font-semibold text-light-textPrimary dark:text-dark-textPrimary">
             ClassEye
           </span>
         </div>

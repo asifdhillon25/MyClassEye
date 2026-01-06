@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { FaUserFriends, FaChalkboardTeacher, FaUserGraduate } from "react-icons/fa";
+import { FaUserFriends, FaChalkboardTeacher, FaUserGraduate, FaUserShield } from "react-icons/fa";
 
 function LandingPage() {
   return (
@@ -25,12 +25,12 @@ function LandingPage() {
       </div>
 
       {/* User Type Selection Card */}
-      <div className="bg-light-surface dark:bg-dark-surface rounded-2xl shadow-soft-lg p-8 max-w-4xl w-full border border-light-border dark:border-dark-border">
+      <div className="bg-light-surface dark:bg-dark-surface rounded-2xl shadow-soft-lg p-8 max-w-5xl w-full border border-light-border dark:border-dark-border">
         <h3 className="text-2xl font-bold text-center mb-6 text-light-textPrimary dark:text-dark-textPrimary">
           Select User Type
         </h3>
         
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {[
             {
               id: "student",
@@ -55,6 +55,14 @@ function LandingPage() {
               description: "Monitor your child's progress and behavior reports",
               color: "from-brand-aqua to-brand-navy",
               link: "/login/parent"
+            },
+            {
+              id: "admin",
+              title: "Admin",
+              icon: <FaUserShield className="text-4xl" />,
+              description: "System administration, user management, and analytics",
+              color: "from-brand-teal to-brand-aqua",
+              link: "/login/admin"
             }
           ].map((type) => (
             <Link

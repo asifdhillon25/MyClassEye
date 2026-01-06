@@ -8,6 +8,9 @@ import Login from "./pages/Login";
 import StudentDashboard from "./pages/StudentDashboard";
 import TeacherDashboard from "./pages/TeacherDashboard";
 import ParentDashboard from "./pages/ParentDashboard";
+import AdminDashboard from "./pages/AdminDashboard";
+import UserManagement from "./pages/UserManagement"; // ← ADD THIS
+import SystemSettings from "./pages/SystemSettings"; // ← ADD THIS
 import AddStudent from "./pages/AddStudent";
 import SearchStudents from "./pages/SearchStudents";
 import AddClass from "./pages/AddClass";
@@ -23,7 +26,7 @@ export default function App() {
       path: "/",
       element: <LandingPage />,
     },
-
+    
     // Login route (no sidebar)
     {
       path: "/login/:role",
@@ -39,7 +42,12 @@ export default function App() {
         { path: "student", element: <StudentDashboard /> },
         { path: "teacher", element: <TeacherDashboard /> },
         { path: "parent", element: <ParentDashboard /> },
+        { path: "admin", element: <AdminDashboard /> },
         { path: "dashboard", element: <Dashboard /> },
+        
+        // Admin-specific pages ← ADD THESE
+        { path: "manage-users", element: <UserManagement /> },
+        { path: "settings", element: <SystemSettings /> },
         
         // Shared features (accessible from all roles)
         { path: "addstudent", element: <AddStudent /> },

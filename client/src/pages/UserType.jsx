@@ -1,32 +1,40 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { FaUserFriends, FaChalkboardTeacher, FaUserGraduate } from "react-icons/fa";
+import { FaUserFriends, FaChalkboardTeacher, FaUserGraduate, FaUserShield } from "react-icons/fa";
 
 function UserType() {
   const userTypes = [
     {
-      id: "parent",
-      title: "Parent",
-      icon: <FaUserFriends className="text-4xl" />,
-      description: "Monitor your child's progress and behavior insights",
-      color: "from-brand-navy to-brand-teal",
-      link: "/login/parent"
+      id: "student",
+      title: "Student",
+      icon: <FaUserGraduate className="text-4xl" />,
+      description: "View your grades, attendance, and behavior analytics",
+      color: "from-brand-teal to-brand-aqua",
+      link: "/login/student"
     },
     {
       id: "teacher",
       title: "Teacher",
       icon: <FaChalkboardTeacher className="text-4xl" />,
-      description: "Manage classes, track attendance, and view analytics",
-      color: "from-brand-teal to-brand-aqua",
+      description: "Manage classes, track attendance, and view insights",
+      color: "from-brand-navy to-brand-teal",
       link: "/login/teacher"
     },
     {
-      id: "student",
-      title: "Student",
-      icon: <FaUserGraduate className="text-4xl" />,
-      description: "Access your grades, attendance, and behavior reports",
+      id: "parent",
+      title: "Parent",
+      icon: <FaUserFriends className="text-4xl" />,
+      description: "Monitor your child's progress and behavior reports",
       color: "from-brand-aqua to-brand-navy",
-      link: "/login/student"
+      link: "/login/parent"
+    },
+    {
+      id: "admin",
+      title: "Admin",
+      icon: <FaUserShield className="text-4xl" />,
+      description: "System administration and user management",
+      color: "from-purple-600 to-indigo-600",
+      link: "/login/admin"
     }
   ];
 
@@ -52,12 +60,12 @@ function UserType() {
       </div>
 
       {/* User Type Selection Card */}
-      <div className="bg-light-surface dark:bg-dark-surface rounded-2xl shadow-soft-lg p-8 max-w-4xl w-full border border-light-border dark:border-dark-border">
+      <div className="bg-light-surface dark:bg-dark-surface rounded-2xl shadow-soft-lg p-8 max-w-5xl w-full border border-light-border dark:border-dark-border">
         <h3 className="text-2xl font-bold text-center mb-6 text-light-textPrimary dark:text-dark-textPrimary">
           Select User Type
         </h3>
         
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
           {userTypes.map((type) => (
             <Link
               key={type.id}

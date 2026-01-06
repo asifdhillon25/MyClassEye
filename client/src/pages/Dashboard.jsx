@@ -55,5 +55,13 @@ function Dashboard() {
     </div>
   );
 }
-
+{/* Back to Home Link */}
+<div className="mt-8 pt-6 border-t border-light-border dark:border-dark-border text-center">
+  <a 
+    href="/" 
+    className="inline-flex items-center gap-2 text-brand-teal hover:underline"
+  >
+    ← Back to Home
+  </a>
+</div>
 export default Dashboard;

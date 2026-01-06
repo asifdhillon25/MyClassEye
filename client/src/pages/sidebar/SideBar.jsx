@@ -9,10 +9,11 @@ import {
   FaChartBar,
   FaSearch,
   FaCog,
-  FaSignInAlt
+  FaSignInAlt,
+  FaUsers
 } from "react-icons/fa";
 
-export default function Sidebar({ isOpen, onToggle }) {
+export default function Sidebar({ isOpen, onToggle, currentRole = 'guest' }) {
   return (
     <aside
       className={`fixed inset-y-0 left-0 w-64 bg-light-surface dark:bg-dark-surface border-r border-light-border dark:border-dark-border flex flex-col shadow-lg transform transition-transform duration-300
@@ -32,50 +33,134 @@ export default function Sidebar({ isOpen, onToggle }) {
       </div>
 
       {/* Navigation */}
-<nav className="flex-1 px-3 py-5 space-y-2">
-  <SidebarItem 
-    label="Dashboard" 
-    to="/app/dashboard" 
-    icon={<FaHome />}
-  />
-  <SidebarItem 
-    label="Student Dashboard" 
-    to="/app/student" 
-    icon={<FaHome />}
-  />
-  <SidebarItem 
-    label="Add Student" 
-    to="/app/addstudent" 
-    icon={<FaUserGraduate />}
-  />
-  <SidebarItem 
-    label="Search Students" 
-    to="/app/searchstudents" 
-    icon={<FaSearch />}
-  />
-  <SidebarItem 
-    label="Classes" 
-    to="/app/addclass" 
-    icon={<FaChalkboardTeacher />}
-  />
-  <SidebarItem 
-    label="Attendance" 
-    to="/app/attendance" 
-    icon={<FaCalendarCheck />}
-  />
-  <SidebarItem 
-    label="Reports" 
-    to="/app/reports" 
-    icon={<FaChartBar />}
-  />
-</nav>
+      <nav className="flex-1 px-3 py-5 space-y-2 overflow-y-auto">
+        {/* Dashboard links based on role */}
+        {currentRole === 'admin' && (
+          <SidebarItem 
+            label="My Dashboard" 
+            to="/app/admin" 
+            icon={<FaHome />}
+          />
+        )}
+        {currentRole === 'student' && (
+          <SidebarItem 
+            label="My Dashboard" 
+            to="/app/student" 
+            icon={<FaHome />}
+          />
+        )}
+        {currentRole === 'teacher' && (
+          <SidebarItem 
+            label="My Dashboard" 
+            to="/app/teacher" 
+            icon={<FaHome />}
+          />
+        )}
+        {currentRole === 'parent' && (
+          <SidebarItem 
+            label="My Dashboard" 
+            to="/app/parent" 
+            icon={<FaHome />}
+          />
+        )}
+        
+        {/* Common Dashboard (for all roles) */}
+        <SidebarItem 
+          label="System Dashboard" 
+          to="/app/dashboard" 
+          icon={<FaTachometerAlt />}
+        />
+        
+        {/* Admin-only features */}
+        {currentRole === 'admin' && (
+          <>
+            <div className="px-4 py-2 text-xs font-semibold text-light-textMuted dark:text-dark-textMuted uppercase tracking-wider">
+              Admin Management
+            </div>
+            <SidebarItem 
+              label="Manage Users" 
+              to="/app/manage-users" 
+              icon={<FaUsers />}
+            />
+            <SidebarItem 
+              label="System Settings" 
+              to="/app/settings" 
+              icon={<FaCog />}
+            />
+          </>
+        )}
+        
+        {/* Shared features (for admin and teacher) */}
+        {(currentRole === 'admin' || currentRole === 'teacher') && (
+          <>
+            <div className="px-4 py-2 text-xs font-semibold text-light-textMuted dark:text-dark-textMuted uppercase tracking-wider">
+              Academic Management
+            </div>
+            <SidebarItem 
+              label="Add Student" 
+              to="/app/addstudent" 
+              icon={<FaUserGraduate />}
+            />
+            <SidebarItem 
+              label="Add Class" 
+              to="/app/addclass" 
+              icon={<FaChalkboardTeacher />}
+            />
+          </>
+        )}
+        
+        {/* Shared features (for all except maybe parent?) */}
+        {(currentRole === 'admin' || currentRole === 'teacher' || currentRole === 'student') && (
+          <>
+            <SidebarItem 
+              label="Search Students" 
+              to="/app/searchstudents" 
+              icon={<FaSearch />}
+            />
+            <SidebarItem 
+              label="Attendance" 
+              to="/app/attendance" 
+              icon={<FaCalendarCheck />}
+            />
+            <SidebarItem 
+              label="Reports" 
+              to="/app/reports" 
+              icon={<FaChartBar />}
+            />
+          </>
+        )}
+        
+        {/* For Parent role (if they need specific features) */}
+        {currentRole === 'parent' && (
+          <>
+            <div className="px-4 py-2 text-xs font-semibold text-light-textMuted dark:text-dark-textMuted uppercase tracking-wider">
+              Parent Features
+            </div>
+            <SidebarItem 
+              label="Child's Attendance" 
+              to="/app/attendance" 
+              icon={<FaCalendarCheck />}
+            />
+            <SidebarItem 
+              label="Child's Reports" 
+              to="/app/reports" 
+              icon={<FaChartBar />}
+            />
+          </>
+        )}
+      </nav>
+
       {/* Footer / Settings */}
       <div className="px-3 py-4 border-t border-light-border dark:border-dark-border flex flex-col gap-2">
-        <SidebarItem 
-          label="Settings" 
-          to="/app/settings" 
-          icon={<FaCog />}
-        />
+        {/* Show Settings only for Admin */}
+        {currentRole === 'admin' && (
+          <SidebarItem 
+            label="Settings" 
+            to="/app/settings" 
+            icon={<FaCog />}
+          />
+        )}
+        
         {/* Login Link - Goes back to landing page */}
         <SidebarLink 
           label="Back to Home" 

@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Outlet } from "react-router-dom";
+import { Outlet, useLocation } from "react-router-dom";
 import Sidebar from "../pages/sidebar/Sidebar";
 import Header from "../pages/header/Header";
 import Footer from "../pages/footer/Footer";
@@ -7,13 +7,28 @@ import { FaBars, FaTimes } from "react-icons/fa";
 
 function MainLayout() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const location = useLocation();
+
+  // Detect user role from URL path
+  const getCurrentRole = () => {
+    const path = location.pathname;
+    
+    if (path.includes('/app/admin')) return 'admin';
+    if (path.includes('/app/teacher')) return 'teacher';
+    if (path.includes('/app/parent')) return 'parent';
+    if (path.includes('/app/student')) return 'student';
+    
+    return 'guest'; // default
+  };
+
+  const currentRole = getCurrentRole();
 
   return (
     <div className="min-h-screen grid grid-cols-1 md:grid-cols-[16rem_1fr] bg-light-background dark:bg-dark-background text-light-textPrimary dark:text-dark-textPrimary">
 
       {/* Desktop Sidebar */}
       <aside className="hidden md:flex flex-col bg-light-surface dark:bg-dark-surface border-r border-light-border dark:border-dark-border h-screen sticky top-0">
-        <Sidebar isOpen={true} />
+        <Sidebar isOpen={true} currentRole={currentRole} />
       </aside>
 
       {/* Mobile Sidebar Overlay */}
@@ -35,7 +50,7 @@ function MainLayout() {
                 <FaTimes />
               </button>
             </div>
-            <Sidebar isOpen={true} />
+            <Sidebar isOpen={true} currentRole={currentRole} />
           </div>
         </div>
       )}
@@ -43,7 +58,7 @@ function MainLayout() {
       {/* Main content */}
       <div className="flex flex-col min-h-screen">
         {/* Header */}
-        <header className="h-32    flex items-center px-6 bg-light-surface dark:bg-dark-surface sticky top-0 z-20">
+        <header className="h-32 flex items-center px-6 bg-light-surface dark:bg-dark-surface sticky top-0 z-20">
           {/* Hamburger button for mobile */}
           <button
             onClick={() => setIsSidebarOpen(true)}
@@ -52,7 +67,7 @@ function MainLayout() {
             <FaBars />
           </button>
 
-          <Header onToggle={() => setIsSidebarOpen(prev => !prev)} />
+          <Header onToggle={() => setIsSidebarOpen(prev => !prev)}  />
         </header>
 
         {/* Page content */}

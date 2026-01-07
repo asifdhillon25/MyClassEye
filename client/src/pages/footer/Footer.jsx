@@ -27,9 +27,7 @@ function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-semibold text-lg hover:text-light-accent dark:hover:text-dark-accent"
-                >
-                  +923414152012
-                </a>
+                ></a>
               </div>
 
               {/* Instagram ID

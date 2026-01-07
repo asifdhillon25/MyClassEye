@@ -26,10 +26,10 @@ export default function App() {
       path: "/",
       element: <LandingPage />,
     },
-    
+
     // Login route (no sidebar)
     {
-      path: "/login/:role",
+      path: "/login",
       element: <Login />,
     },
 
@@ -44,11 +44,11 @@ export default function App() {
         { path: "parent", element: <ParentDashboard /> },
         { path: "admin", element: <AdminDashboard /> },
         { path: "dashboard", element: <Dashboard /> },
-        
+
         // Admin-specific pages ← ADD THESE
         { path: "manage-users", element: <UserManagement /> },
         { path: "settings", element: <SystemSettings /> },
-        
+
         // Shared features (accessible from all roles)
         { path: "addstudent", element: <AddStudent /> },
         { path: "searchstudents", element: <SearchStudents /> },

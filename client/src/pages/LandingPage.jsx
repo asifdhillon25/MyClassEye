@@ -1,11 +1,15 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { FaUserFriends, FaChalkboardTeacher, FaUserGraduate, FaUserShield } from "react-icons/fa";
+import {
+  FaUserFriends,
+  FaChalkboardTeacher,
+  FaUserGraduate,
+  FaUserShield,
+} from "react-icons/fa";
 
 function LandingPage() {
   return (
     <div className="min-h-screen bg-light-background dark:bg-dark-background flex flex-col items-center justify-center p-4">
-      
       {/* Header */}
       <div className="text-center mb-8">
         <div className="flex items-center justify-center mb-4">
@@ -29,24 +33,26 @@ function LandingPage() {
         <h3 className="text-2xl font-bold text-center mb-6 text-light-textPrimary dark:text-dark-textPrimary">
           Select User Type
         </h3>
-        
+
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {[
             {
               id: "student",
               title: "Student",
               icon: <FaUserGraduate className="text-4xl" />,
-              description: "View your grades, attendance, and behavior analytics",
+              description:
+                "View your grades, attendance, and behavior analytics",
               color: "from-brand-teal to-brand-aqua",
-              link: "/login/student"
+              link: "/login/student",
             },
             {
               id: "teacher",
               title: "Teacher",
               icon: <FaChalkboardTeacher className="text-4xl" />,
-              description: "Manage classes, track attendance, and view insights",
+              description:
+                "Manage classes, track attendance, and view insights",
               color: "from-brand-navy to-brand-teal",
-              link: "/login/teacher"
+              link: "/login/teacher",
             },
             {
               id: "parent",
@@ -54,24 +60,23 @@ function LandingPage() {
               icon: <FaUserFriends className="text-4xl" />,
               description: "Monitor your child's progress and behavior reports",
               color: "from-brand-aqua to-brand-navy",
-              link: "/login/parent"
+              link: "/login/parent",
             },
             {
               id: "admin",
               title: "Admin",
               icon: <FaUserShield className="text-4xl" />,
-              description: "System administration, user management, and analytics",
+              description:
+                "System administration, user management, and analytics",
               color: "from-brand-teal to-brand-aqua",
-              link: "/login/admin"
-            }
+              link: "/login/admin",
+            },
           ].map((type) => (
-            <Link
-              key={type.id}
-              to={type.link}
-              className="group block"
-            >
+            <Link key={type.id} to={type.link} className="group block">
               <div className="h-full p-6 rounded-xl border-2 border-light-border dark:border-dark-border hover:border-brand-teal transition-all hover:shadow-soft-lg group-hover:-translate-y-1">
-                <div className={`inline-flex p-4 rounded-xl bg-gradient-to-r ${type.color} text-white mb-4`}>
+                <div
+                  className={`inline-flex p-4 rounded-xl bg-gradient-to-r ${type.color} text-white mb-4`}
+                >
                   {type.icon}
                 </div>
                 <h4 className="text-xl font-bold mb-2 text-light-textPrimary dark:text-dark-textPrimary">
@@ -94,7 +99,7 @@ function LandingPage() {
       {/* Footer Note */}
       <div className="mt-8 text-center text-sm text-light-textMuted dark:text-dark-textMuted">
         <p>ClassEye Smart Class Monitoring System • Final Year Project</p>
-        <p className="mt-1">Contact: +923414152012 • Email: ClassEye@gmail.com</p>
+        <p> Email: ClassEye@gmail.com</p>
       </div>
     </div>
   );

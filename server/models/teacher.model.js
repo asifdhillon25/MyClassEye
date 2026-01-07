@@ -3,42 +3,42 @@ const mongoose = require("mongoose");
 const teacherSchema = new mongoose.Schema({
   name: {
     type: String,
-    required: true
+    required: true,
   },
   email: {
     type: String,
     required: true,
-    unique: true
+    unique: true,
   },
   department: {
     type: String,
-    required: true
+    required: true,
   },
   designation: {
     type: String, // e.g. "Assistant Professor", "Lecturer"
-    default: "Lecturer"
+    default: "Lecturer",
   },
   phone: {
-    type: String
+    type: String,
   },
   photo_url: {
-    type: String
+    type: String,
   },
   classes_assigned: [
     {
       type: mongoose.Schema.Types.ObjectId,
-      ref: "Class"
-    }
+      ref: "Class",
+    },
   ],
   join_date: {
     type: Date,
-    default: Date.now
+    default: Date.now,
   },
   status: {
     type: String,
     enum: ["active", "inactive"],
-    default: "active"
-  }
+    default: "active",
+  },
 });
 
 module.exports = mongoose.model("Teacher", teacherSchema);

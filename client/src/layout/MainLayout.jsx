@@ -18,7 +18,7 @@ function MainLayout() {
     if (path.includes('/app/parent')) return 'parent';
     if (path.includes('/app/student')) return 'student';
     
-    return 'guest'; // default
+    return 'admin'; // default
   };
 
   const currentRole = getCurrentRole();

@@ -24,7 +24,7 @@ export default function App() {
     // Public page (no sidebar)
     {
       path: "/",
-      element: <LandingPage />,
+      element: <Login />,
     },
 
     // Login route (no sidebar)

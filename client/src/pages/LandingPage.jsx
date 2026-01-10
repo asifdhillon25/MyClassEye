@@ -43,7 +43,7 @@ function LandingPage() {
               description:
                 "View your grades, attendance, and behavior analytics",
               color: "from-brand-teal to-brand-aqua",
-              link: "/login/student",
+              link: "/app/student",
             },
             {
               id: "teacher",
@@ -52,7 +52,7 @@ function LandingPage() {
               description:
                 "Manage classes, track attendance, and view insights",
               color: "from-brand-navy to-brand-teal",
-              link: "/login/teacher",
+              link: "/app/teacher",
             },
             {
               id: "parent",
@@ -60,7 +60,7 @@ function LandingPage() {
               icon: <FaUserFriends className="text-4xl" />,
               description: "Monitor your child's progress and behavior reports",
               color: "from-brand-aqua to-brand-navy",
-              link: "/login/parent",
+              link: "/app/parent",
             },
             {
               id: "admin",
@@ -69,7 +69,7 @@ function LandingPage() {
               description:
                 "System administration, user management, and analytics",
               color: "from-brand-teal to-brand-aqua",
-              link: "/login/admin",
+              link: "/app/admin",
             },
           ].map((type) => (
             <Link key={type.id} to={type.link} className="group block">

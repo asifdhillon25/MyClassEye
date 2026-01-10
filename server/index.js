@@ -1,6 +1,8 @@
+// index.js (or server.js)
+require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
-require("dotenv").config();
+const cookieParser = require("cookie-parser");
 const connectDB = require("./config/db");
 const globalErrorHandler = require("./middleware/errorHandler");
 const AppError = require("./utils/AppError");
@@ -8,36 +10,36 @@ const AppError = require("./utils/AppError");
 const app = express();
 
 // =======================
-// Middleware setup
+// Middleware
 // =======================
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
+app.use(cookieParser()); // ✅ parse cookies for protect middleware
 
 // CORS setup
 app.use(
   cors({
-    origin: ["http://localhost:5173", "http://192.168.0.110:5173"],
+    origin: ["http://localhost:5173", "http://192.168.0.110:5173"], // your frontend URLs
+    credentials: true, // ✅ must be true to send cookies
     methods: ["GET", "POST", "PUT", "DELETE"],
     allowedHeaders: ["Content-Type", "Authorization"],
   })
 );
 
 // =======================
-// Routes
+// Test route
 // =======================
 app.get("/", (req, res) => {
   res.send("🚀 Server is up and running!");
 });
 
-
-// API routes here 
+// =======================
+// API Routes
+// =======================
+app.use("/api/auth", require("./routes/auth.route"));
 app.use("/api/users", require("./routes/user.route"));
 app.use("/api/teachers", require("./routes/teacher.route"));
 app.use("/api/students", require("./routes/student.route"));
-app.use("/api/auth", require("./routes/auth.route"));
-
-
-
 
 // =======================
 // Handle unknown routes (404)
@@ -47,7 +49,7 @@ app.use((req, res, next) => {
 });
 
 // =======================
-// Global error handler (must be last)
+// Global error handler
 // =======================
 app.use(globalErrorHandler);
 
@@ -62,6 +64,6 @@ connectDB()
       console.log(`✅ Server running on port ${PORT}`);
     });
   })
-  .catch((error) => {
-    console.error("❌ Failed to connect to database:", error);
+  .catch((err) => {
+    console.error("❌ Failed to connect to database:", err);
   });

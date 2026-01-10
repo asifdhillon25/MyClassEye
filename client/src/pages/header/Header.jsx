@@ -2,6 +2,7 @@ import React, { useContext } from "react";
 import ThemeContext from "../../theme/ThemeContext";
 import logo from "../../assets/SVG/Asset 1.svg";
 import { FaBars, FaSignOutAlt } from "react-icons/fa";
+import useLogoutHandler from "../components/useLogoutHandler";
 
 function Header({ onToggleSidebar }) {
   const { theme, toggleTheme } = useContext(ThemeContext);
@@ -30,7 +31,7 @@ function Header({ onToggleSidebar }) {
       <div className="flex items-center space-x-4">
         {/* Logout Button */}
         <button 
-          onClick={() => window.location.href = '/'}
+          onClick={useLogoutHandler()}
           className="flex items-center gap-2 px-4 py-2 bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg hover:bg-light-surfaceMuted dark:hover:bg-dark-surfaceMuted transition-colors text-sm"
           title="Logout"
         >

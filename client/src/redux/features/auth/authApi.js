@@ -1,12 +1,6 @@
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import { apiSlice } from "../../api/apiSlice";
 
-export const authApi = createApi({
-  reducerPath: "authApi",
-  baseQuery: fetchBaseQuery({
-    baseUrl: API_BASE_URL,
-    credentials: "include",
-  }),
+export const authApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     login: builder.mutation({
       query: (credentials) => ({
@@ -14,19 +8,24 @@ export const authApi = createApi({
         method: "POST",
         body: credentials,
       }),
+      invalidatesTags: ["Auth"],
     }),
+
     logout: builder.mutation({
       query: () => ({
         url: "/auth/logout",
         method: "POST",
       }),
+      invalidatesTags: ["Auth"],
     }),
+
     getProfile: builder.query({
       query: () => "/auth/me",
+      providesTags: ["Auth"],
     }),
   }),
 });
-// ✅ Export the auto-generated hooks
+
 export const {
   useLoginMutation,
   useLogoutMutation,

@@ -1,55 +1,53 @@
 const mongoose = require("mongoose");
 
 const studentSchema = new mongoose.Schema({
-  student_id: {
-    type: String,
-    required: true,
-    unique: true
-  },
   name: {
     type: String,
-    required: true
+    required: true,
   },
   roll_no: {
     type: String,
     required: true,
-    unique: true
+    unique: true,
   },
   email: {
     type: String,
     required: true,
-    unique: true
+    unique: true,
   },
   department: {
     type: String,
-    required: true
+    required: true,
   },
+  password_hash: { type: String, required: true },
   year: {
     type: Number,
-    required: true
+    required: true,
   },
   photo_url: {
-    type: String
+    type: String,
   },
+  emdedded_photo_urls: [{ type: String }],
+
   face_embedding: {
-    type: [Number],   // for face recognition model vector
-    default: []
+    type: [Number], // for face recognition model vector
+    default: [],
   },
   classes_enrolled: [
     {
       type: mongoose.Schema.Types.ObjectId,
-      ref: "Class"
-    }
+      ref: "Class",
+    },
   ],
   status: {
     type: String,
     enum: ["active", "inactive"],
-    default: "active"
+    default: "active",
   },
   created_at: {
     type: Date,
-    default: Date.now
-  }
+    default: Date.now,
+  },
 });
 
 module.exports = mongoose.model("Student", studentSchema);

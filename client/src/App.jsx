@@ -3,14 +3,14 @@ import React from "react";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 
 // Import pages
-import LandingPage from "./pages/LandingPage";
+import ProtectedRoute from "./pages/components/ProtectedRoute";
 import Login from "./pages/Login";
 import StudentDashboard from "./pages/StudentDashboard";
 import TeacherDashboard from "./pages/TeacherDashboard";
 import ParentDashboard from "./pages/ParentDashboard";
 import AdminDashboard from "./pages/AdminDashboard";
-import UserManagement from "./pages/UserManagement"; // ← ADD THIS
-import SystemSettings from "./pages/SystemSettings"; // ← ADD THIS
+import UserManagement from "./pages/UserManagement";
+import SystemSettings from "./pages/SystemSettings";
 import AddStudent from "./pages/AddStudent";
 import SearchStudents from "./pages/SearchStudents";
 import AddClass from "./pages/AddClass";
@@ -21,22 +21,20 @@ import Dashboard from "./pages/Dashboard";
 
 export default function App() {
   const router = createBrowserRouter([
-    // Public page (no sidebar)
+    // Public routes
     {
       path: "/",
       element: <Login />,
     },
-
-    // Login route (no sidebar)
     {
       path: "/login",
       element: <Login />,
     },
 
-    // App pages (with sidebar) - ALL start with /app
+    // Protected routes (requires authentication)
     {
       path: "/app",
-      element: <MainLayout />,
+      element: <ProtectedRoute><MainLayout /></ProtectedRoute>,
       children: [
         // Role-specific dashboards
         { path: "student", element: <StudentDashboard /> },
@@ -45,11 +43,11 @@ export default function App() {
         { path: "admin", element: <AdminDashboard /> },
         { path: "dashboard", element: <Dashboard /> },
 
-        // Admin-specific pages ← ADD THESE
+        // Admin-specific pages
         { path: "manage-users", element: <UserManagement /> },
         { path: "settings", element: <SystemSettings /> },
 
-        // Shared features (accessible from all roles)
+        // Shared features
         { path: "addstudent", element: <AddStudent /> },
         { path: "searchstudents", element: <SearchStudents /> },
         { path: "addclass", element: <AddClass /> },

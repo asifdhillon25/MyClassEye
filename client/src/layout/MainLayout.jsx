@@ -4,31 +4,23 @@ import Sidebar from "../pages/sidebar/Sidebar";
 import Header from "../pages/header/Header";
 import Footer from "../pages/footer/Footer";
 import { FaBars, FaTimes } from "react-icons/fa";
+import { useSelector } from "react-redux";
 
 function MainLayout() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const location = useLocation();
+  const role = useSelector((state) => state.auth.user?.role);
 
-  // Detect user role from URL path
-  const getCurrentRole = () => {
-    const path = location.pathname;
-    
-    if (path.includes('/app/admin')) return 'admin';
-    if (path.includes('/app/teacher')) return 'teacher';
-    if (path.includes('/app/parent')) return 'parent';
-    if (path.includes('/app/student')) return 'student';
-    
-    return 'admin'; // default
-  };
+  console.log("role in MainLayout:", role);
 
-  const currentRole = getCurrentRole();
+
 
   return (
     <div className="min-h-screen grid grid-cols-1 md:grid-cols-[16rem_1fr] bg-light-background dark:bg-dark-background text-light-textPrimary dark:text-dark-textPrimary">
 
       {/* Desktop Sidebar */}
       <aside className="hidden md:flex flex-col bg-light-surface dark:bg-dark-surface border-r border-light-border dark:border-dark-border h-screen sticky top-0">
-        <Sidebar isOpen={true} currentRole={currentRole} />
+        <Sidebar isOpen={true} currentRole={role} />
       </aside>
 
       {/* Mobile Sidebar Overlay */}
@@ -50,7 +42,7 @@ function MainLayout() {
                 <FaTimes />
               </button>
             </div>
-            <Sidebar isOpen={true} currentRole={currentRole} />
+            <Sidebar isOpen={true} currentRole={role} />
           </div>
         </div>
       )}

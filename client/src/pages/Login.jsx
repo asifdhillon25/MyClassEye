@@ -28,7 +28,7 @@ const Login = () => {
  
 
     // res should be like: { token, user }
-    dispatch(loginSuccess({ token: res.token, user: res.user }));
+    dispatch(loginSuccess({ token: res.token, user: res.data.user }));
 
     // Navigate based on role
     navigate(`/app/${res.data.user.role}`);

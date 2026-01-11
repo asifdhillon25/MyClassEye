@@ -1,6 +1,7 @@
 // controllers/studentController.js
 const bcrypt = require("bcryptjs");
 const Student = require("../models/student.model");
+const User = require("../models/user.model");
 const AppError = require("../utils/AppError");
 
 // Utility to generate next roll number
@@ -21,8 +22,6 @@ function generateEmail(roll_no) {
   return `${roll_no.toLowerCase()}@edu.pk`;
 }
 
-// Create a new student
-// Create a new student
 async function createStudent(req, res, next) {
   try {
     const { name, department, year } = req.body;
@@ -31,32 +30,52 @@ async function createStudent(req, res, next) {
       return next(new AppError("Name, department, year are required", 400));
     }
 
-    // Generate roll_no & email
+    // 1. Generate roll_no & email
     const roll_no = await generateRollNo();
     const email = generateEmail(roll_no);
 
-    // Default password = roll_no (hashed)
+    // 2. Hash default password (roll_no)
     const password_hash = await bcrypt.hash(roll_no, 12);
-console.log("Generated student:", { name, roll_no, email, department, year });
-    // Create new student
-    const newStudent = await Student.create({
+
+    // 3. Create Student
+    const student = await Student.create({
       name,
       roll_no,
       email,
       department,
       year,
-      password_hash, // store hashed password
       status: "active",
     });
 
+    // 4. Create corresponding User
+    const user = await User.create({
+      username: roll_no,
+      email,
+      password_hash,
+      role: "student",
+      linked_id: student._id,
+    });
+
+    console.log("Created student and user:", { student, user });
+
     res.status(201).json({
       status: "success",
-      data: { student: newStudent },
+      data: {
+        student,
+        credentials: {
+          username: roll_no,
+          email,
+          default_password: roll_no, // optionally return once
+        },
+      },
     });
   } catch (err) {
     next(err);
   }
 }
+// Create a new student
+
+
 
 // Get all students (optional ?status=active/inactive)
 async function getStudents(req, res, next) {

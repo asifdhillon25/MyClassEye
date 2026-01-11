@@ -19,7 +19,7 @@ const studentSchema = new mongoose.Schema({
     type: String,
     required: true,
   },
-  password_hash: { type: String, required: true },
+  
   year: {
     type: Number,
     required: true,

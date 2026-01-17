@@ -4,7 +4,7 @@ import logo from "../../assets/SVG/Asset 1.svg"; // Adjust the path based on whe
 
 function Footer() {
   return (
-    <footer className="bg-light-background dark:bg-gray-900 text-black dark:text-gray-300 py-8 w-full">
+    <footer className="bg-light-background  dark:bg-gray-900 text-black dark:text-gray-300 py-8 w-full">
       <div className="container mx-auto px-4">
         <div className="flex flex-wrap justify-between items-center">
           {/* Left Side: Logo */}
@@ -52,10 +52,7 @@ function Footer() {
           </div>
         </div>
 
-        {/* Bottom Text: Copyright */}
-        <p className="text-center mt-8">
-          &copy; 2025 ClassEye. All rights reserved.
-        </p>
+       
       </div>
     </footer>
   );

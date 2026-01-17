@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import { 
   FaUsers, 
   FaUserGraduate, 
@@ -118,10 +119,10 @@ function AdminDashboard() {
             </h2>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
               {quickActions.map((action, index) => (
-                <a
+                <Link
                   key={index}
-                  href={action.link}
-                  className="flex flex-col items-center justify-center p-4 bg-light-surfaceMuted dark:bg-dark-surfaceMuted rounded-lg hover:bg-light-accentSoft dark:hover:bg-dark-accentSoft transition-colors text-center"
+                  to={action.link}
+                  className="flex flex-col items-center justify-center p-4 bg-light-surfaceMuted dark:bg-dark-surfaceMuted rounded-lg hover:bg-light-accentSoft dark:hover:bg-dark-accentSoft transition-colors text-center hover:shadow-md hover:translate-y-[-2px] transform duration-200"
                 >
                   <div className={`p-3 rounded-full ${action.color} text-white mb-2`}>
                     {action.icon}
@@ -129,7 +130,10 @@ function AdminDashboard() {
                   <span className="font-medium text-light-textPrimary dark:text-dark-textPrimary">
                     {action.title}
                   </span>
-                </a>
+                  <span className="text-xs text-light-textMuted dark:text-dark-textMuted mt-1">
+                    Click to navigate
+                  </span>
+                </Link>
               ))}
             </div>
           </div>
@@ -143,13 +147,13 @@ function AdminDashboard() {
             </h2>
             <div className="space-y-3">
               {recentActivities.map((activity, index) => (
-                <div key={index} className="p-3 bg-light-surfaceMuted dark:bg-dark-surfaceMuted rounded-lg">
+                <div key={index} className="p-3 bg-light-surfaceMuted dark:bg-dark-surfaceMuted rounded-lg hover:bg-light-accentSoft dark:hover:bg-dark-accentSoft transition-colors">
                   <div className="flex items-start">
                     <div className={`w-2 h-2 rounded-full mt-2 mr-3 ${
                       activity.user === 'Admin' ? 'bg-red-500' :
                       activity.user === 'System' ? 'bg-blue-500' : 'bg-green-500'
                     }`}></div>
-                    <div>
+                    <div className="flex-1">
                       <p className="text-sm text-light-textPrimary dark:text-dark-textPrimary">
                         {activity.action}
                       </p>
@@ -165,6 +169,12 @@ function AdminDashboard() {
                   </div>
                 </div>
               ))}
+              <Link
+                to="/app/activity-log"
+                className="block w-full text-center py-2 text-sm text-brand-teal hover:text-brand-teal/80 transition-colors"
+              >
+                View All Activities →
+              </Link>
             </div>
           </div>
         </div>
@@ -176,45 +186,89 @@ function AdminDashboard() {
           <h2 className="text-xl font-semibold text-light-textPrimary dark:text-dark-textPrimary">
             System Status
           </h2>
-          <div className="flex items-center">
+          <Link
+            to="/app/system-status"
+            className="flex items-center text-sm text-brand-teal hover:text-brand-teal/80 transition-colors"
+          >
             <div className="w-2 h-2 rounded-full bg-green-500 mr-2"></div>
-            <span className="text-sm text-green-500">All Systems Operational</span>
-          </div>
+            <span>All Systems Operational</span>
+            <span className="ml-1">→</span>
+          </Link>
         </div>
         
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-          <div className="p-4 bg-light-surfaceMuted dark:bg-dark-surfaceMuted rounded-lg">
+          <Link
+            to="/app/database"
+            className="p-4 bg-light-surfaceMuted dark:bg-dark-surfaceMuted rounded-lg hover:bg-light-accentSoft dark:hover:bg-dark-accentSoft transition-colors"
+          >
             <div className="flex items-center mb-2">
               <FaDatabase className="text-brand-teal mr-2" />
               <span className="font-medium text-light-textPrimary dark:text-dark-textPrimary">Database</span>
             </div>
             <p className="text-sm text-light-textSecondary dark:text-dark-textSecondary">Healthy • 98.5% uptime</p>
-          </div>
+          </Link>
           
-          <div className="p-4 bg-light-surfaceMuted dark:bg-dark-surfaceMuted rounded-lg">
+          <Link
+            to="/app/notifications"
+            className="p-4 bg-light-surfaceMuted dark:bg-dark-surfaceMuted rounded-lg hover:bg-light-accentSoft dark:hover:bg-dark-accentSoft transition-colors"
+          >
             <div className="flex items-center mb-2">
               <FaBell className="text-green-500 mr-2" />
               <span className="font-medium text-light-textPrimary dark:text-dark-textPrimary">Notifications</span>
             </div>
             <p className="text-sm text-light-textSecondary dark:text-dark-textSecondary">Active • 245 sent today</p>
-          </div>
+          </Link>
           
-          <div className="p-4 bg-light-surfaceMuted dark:bg-dark-surfaceMuted rounded-lg">
+          <Link
+            to="/app/analytics"
+            className="p-4 bg-light-surfaceMuted dark:bg-dark-surfaceMuted rounded-lg hover:bg-light-accentSoft dark:hover:bg-dark-accentSoft transition-colors"
+          >
             <div className="flex items-center mb-2">
               <FaChartLine className="text-blue-500 mr-2" />
               <span className="font-medium text-light-textPrimary dark:text-dark-textPrimary">Analytics</span>
             </div>
             <p className="text-sm text-light-textSecondary dark:text-dark-textSecondary">Processing • Updated 5 min ago</p>
-          </div>
+          </Link>
           
-          <div className="p-4 bg-light-surfaceMuted dark:bg-dark-surfaceMuted rounded-lg">
+          <Link
+            to="/app/backup"
+            className="p-4 bg-light-surfaceMuted dark:bg-dark-surfaceMuted rounded-lg hover:bg-light-accentSoft dark:hover:bg-dark-accentSoft transition-colors"
+          >
             <div className="flex items-center mb-2">
               <FaCog className="text-orange-500 mr-2" />
               <span className="font-medium text-light-textPrimary dark:text-dark-textPrimary">Backup</span>
             </div>
             <p className="text-sm text-light-textSecondary dark:text-dark-textSecondary">Scheduled • Next: 2:00 AM</p>
-          </div>
+          </Link>
         </div>
+      </div>
+
+      {/* Quick Navigation Footer */}
+      <div className="flex flex-wrap gap-3 justify-center pt-6 border-t border-light-border dark:border-dark-border">
+        <Link
+          to="/app/manage-users"
+          className="px-4 py-2 bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg text-light-textPrimary dark:text-dark-textPrimary hover:bg-light-surfaceMuted dark:hover:bg-dark-surfaceMuted transition-colors text-sm"
+        >
+          Manage All Users
+        </Link>
+        <Link
+          to="/app/reports"
+          className="px-4 py-2 bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg text-light-textPrimary dark:text-dark-textPrimary hover:bg-light-surfaceMuted dark:hover:bg-dark-surfaceMuted transition-colors text-sm"
+        >
+          Generate Reports
+        </Link>
+        <Link
+          to="/app/settings"
+          className="px-4 py-2 bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg text-light-textPrimary dark:text-dark-textPrimary hover:bg-light-surfaceMuted dark:hover:bg-dark-surfaceMuted transition-colors text-sm"
+        >
+          System Settings
+        </Link>
+        <Link
+          to="/app/addteacher"
+          className="px-4 py-2 bg-brand-teal text-white rounded-lg hover:bg-light-primaryHover dark:hover:bg-dark-primaryHover transition-colors text-sm"
+        >
+          Add New Teacher
+        </Link>
       </div>
     </div>
   );

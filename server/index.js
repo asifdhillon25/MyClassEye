@@ -19,7 +19,11 @@ app.use(cookieParser()); // ✅ parse cookies for protect middleware
 // CORS setup
 app.use(
   cors({
-    origin: ["http://localhost:5173", "http://192.168.0.110:5173"], // your frontend URLs
+    origin: [
+      "http://localhost:5173",
+      "http://localhost:5174",
+      "http://192.168.0.110:5173",
+    ], // your frontend URLs
     credentials: true, // ✅ must be true to send cookies
     methods: ["GET", "POST", "PUT", "DELETE"],
     allowedHeaders: ["Content-Type", "Authorization"],

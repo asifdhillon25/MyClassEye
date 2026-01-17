@@ -68,7 +68,7 @@ function MainLayout() {
         </main>
 
         {/* Footer */}
-        <footer className="h-12 flex items-center justify-center text-sm bg-light-surface dark:bg-dark-surface border-t border-light-border dark:border-dark-border text-light-textSecondary dark:text-dark-textSecondary sticky bottom-0">
+        <footer className="h-20 flex items-center justify-center text-sm bg-light-surface dark:bg-dark-surface border-t border-light-border dark:border-dark-border text-light-textSecondary dark:text-dark-textSecondary sticky bottom-0">
           <Footer />
         </footer>
       </div>

@@ -1,6 +1,6 @@
 import React from "react";
 import { Link, NavLink } from "react-router-dom";
-import { 
+import {
   FaHome,
   FaTachometerAlt,
   FaUserGraduate,
@@ -13,10 +13,10 @@ import {
   FaUsers,
   FaList,
   FaIdCard,
-  FaUserFriends
+  FaUserFriends,
 } from "react-icons/fa";
 
-export default function Sidebar({ isOpen, onToggle, currentRole = 'guest' }) {
+export default function Sidebar({ isOpen, onToggle, currentRole = "guest" }) {
   return (
     <aside
       className={`fixed inset-y-0 left-0 w-64 bg-light-surface dark:bg-dark-surface border-r border-light-border dark:border-dark-border flex flex-col shadow-lg transform transition-transform duration-300
@@ -38,174 +38,177 @@ export default function Sidebar({ isOpen, onToggle, currentRole = 'guest' }) {
       {/* Navigation */}
       <nav className="flex-1 px-3 py-5 space-y-2 overflow-y-auto">
         {/* Dashboard links based on role */}
-        {currentRole === 'admin' && (
-          <SidebarItem 
-            label="My Dashboard" 
-            to="/app/admin" 
+        {currentRole === "admin" && (
+          <SidebarItem label="My Dashboard" to="/app/admin" icon={<FaHome />} />
+        )}
+        {currentRole === "student" && (
+          <SidebarItem
+            label="My Dashboard"
+            to="/app/student"
             icon={<FaHome />}
           />
         )}
-        {currentRole === 'student' && (
-          <SidebarItem 
-            label="My Dashboard" 
-            to="/app/student" 
+        {currentRole === "teacher" && (
+          <SidebarItem
+            label="My Dashboard"
+            to="/app/teacher"
             icon={<FaHome />}
           />
         )}
-        {currentRole === 'teacher' && (
-          <SidebarItem 
-            label="My Dashboard" 
-            to="/app/teacher" 
+        {currentRole === "parent" && (
+          <SidebarItem
+            label="My Dashboard"
+            to="/app/parent"
             icon={<FaHome />}
           />
         )}
-        {currentRole === 'parent' && (
-          <SidebarItem 
-            label="My Dashboard" 
-            to="/app/parent" 
-            icon={<FaHome />}
-          />
-        )}
-        
+
         {/* Common Dashboard (for all roles) */}
-        <SidebarItem 
-          label="System Dashboard" 
-          to="/app/dashboard" 
+        <SidebarItem
+          label="System Dashboard"
+          to="/app/dashboard"
           icon={<FaTachometerAlt />}
         />
-        
+
         {/* Admin-only features */}
-        {currentRole === 'admin' && (
+        {currentRole === "admin" && (
           <>
             <div className="px-4 py-2 text-xs font-semibold text-light-textMuted dark:text-dark-textMuted uppercase tracking-wider">
               Admin Management
             </div>
-            <SidebarItem 
-              label="Manage Users" 
-              to="/app/manage-users" 
+            <SidebarItem
+              label="Manage Users"
+              to="/app/manage-users"
               icon={<FaUsers />}
             />
-            <SidebarItem 
-              label="System Settings" 
-              to="/app/settings" 
+            <SidebarItem
+              label="System Settings"
+              to="/app/settings"
               icon={<FaCog />}
             />
-            <SidebarItem 
-              label="Add Teacher" 
-              to="/app/addteacher" 
+            <SidebarItem
+              label="All Teachers"
+              to="/app/teachers"
+              icon={<FaChalkboardTeacher />}
+            />
+            <SidebarItem
+              label="Add Teacher"
+              to="/app/addteacher"
               icon={<FaChalkboardTeacher />}
             />
           </>
         )}
-        
+
         {/* Shared features (for admin and teacher) */}
-        {(currentRole === 'admin' || currentRole === 'teacher') && (
+        {(currentRole === "admin" || currentRole === "teacher") && (
           <>
             <div className="px-4 py-2 text-xs font-semibold text-light-textMuted dark:text-dark-textMuted uppercase tracking-wider">
               Academic Management
             </div>
-            <SidebarItem 
-              label="Add Student" 
-              to="/app/addstudent" 
+            <SidebarItem
+              label="Add Student"
+              to="/app/addstudent"
               icon={<FaUserGraduate />}
             />
-            <SidebarItem 
-              label="Add Class" 
-              to="/app/addclass" 
+            <SidebarItem
+              label="Add Class"
+              to="/app/addclass"
               icon={<FaChalkboardTeacher />}
             />
-            
+
             {/* Student Management Section */}
             <div className="px-4 py-2 text-xs font-semibold text-light-textMuted dark:text-dark-textMuted uppercase tracking-wider">
               Student Management
             </div>
-            <SidebarItem 
-              label="All Students" 
-              to="/app/students" 
+            <SidebarItem
+              label="All Students"
+              to="/app/students"
               icon={<FaList />}
             />
-            <SidebarItem 
-              label="Student Profiles" 
-              to="/app/students/profiles" 
+            <SidebarItem
+              label="Student Profiles"
+              to="/app/students/profiles"
               icon={<FaIdCard />}
             />
-            <SidebarItem 
-              label="Search Students" 
-              to="/app/students/search" 
+            <SidebarItem
+              label="Search Students"
+              to="/app/students/search"
               icon={<FaSearch />}
             />
-            <SidebarItem 
-              label="Student Directory" 
-              to="/app/students/directory" 
+            <SidebarItem
+              label="Student Directory"
+              to="/app/students/directory"
               icon={<FaUserFriends />}
             />
           </>
         )}
-        
+
         {/* Student-specific features */}
-        {currentRole === 'student' && (
+        {currentRole === "student" && (
           <>
             <div className="px-4 py-2 text-xs font-semibold text-light-textMuted dark:text-dark-textMuted uppercase tracking-wider">
               My Academics
             </div>
-            <SidebarItem 
-              label="My Profile" 
-              to="/app/students/profile" 
+            <SidebarItem
+              label="My Profile"
+              to="/app/students/profile"
               icon={<FaIdCard />}
             />
-            <SidebarItem 
-              label="My Classes" 
-              to="/app/student/classes" 
+            <SidebarItem
+              label="My Classes"
+              to="/app/student/classes"
               icon={<FaUserFriends />}
             />
-            <SidebarItem 
-              label="My Attendance" 
-              to="/app/student/attendance" 
+            <SidebarItem
+              label="My Attendance"
+              to="/app/student/attendance"
               icon={<FaCalendarCheck />}
             />
-            <SidebarItem 
-              label="My Reports" 
-              to="/app/student/reports" 
+            <SidebarItem
+              label="My Reports"
+              to="/app/student/reports"
               icon={<FaChartBar />}
             />
           </>
         )}
-        
+
         {/* Shared features (for all except maybe parent?) */}
-        {(currentRole === 'admin' || currentRole === 'teacher' || currentRole === 'student') && (
+        {(currentRole === "admin" ||
+          currentRole === "teacher" ||
+          currentRole === "student") && (
           <>
-            <SidebarItem 
-              label="Attendance" 
-              to="/app/attendance" 
+            <SidebarItem
+              label="Attendance"
+              to="/app/attendance"
               icon={<FaCalendarCheck />}
             />
-            <SidebarItem 
-              label="Reports" 
-              to="/app/reports" 
+            <SidebarItem
+              label="Reports"
+              to="/app/reports"
               icon={<FaChartBar />}
             />
           </>
         )}
-        
+
         {/* For Parent role (if they need specific features) */}
-        {currentRole === 'parent' && (
+        {currentRole === "parent" && (
           <>
             <div className="px-4 py-2 text-xs font-semibold text-light-textMuted dark:text-dark-textMuted uppercase tracking-wider">
               Parent Features
             </div>
-            <SidebarItem 
-              label="Child's Attendance" 
-              to="/app/attendance" 
+            <SidebarItem
+              label="Child's Attendance"
+              to="/app/attendance"
               icon={<FaCalendarCheck />}
             />
-            <SidebarItem 
-              label="Child's Reports" 
-              to="/app/reports" 
+            <SidebarItem
+              label="Child's Reports"
+              to="/app/reports"
               icon={<FaChartBar />}
             />
-            <SidebarItem 
-              label="Child's Profile" 
-              to="/app/student/profile" 
+            <SidebarItem
+              label="Child's Profile"
+              to="/app/student/profile"
               icon={<FaIdCard />}
             />
           </>
@@ -215,20 +218,12 @@ export default function Sidebar({ isOpen, onToggle, currentRole = 'guest' }) {
       {/* Footer / Settings */}
       <div className="px-3 py-4 border-t border-light-border dark:border-dark-border flex flex-col gap-2">
         {/* Show Settings only for Admin */}
-        {currentRole === 'admin' && (
-          <SidebarItem 
-            label="Settings" 
-            to="/app/settings" 
-            icon={<FaCog />}
-          />
+        {currentRole === "admin" && (
+          <SidebarItem label="Settings" to="/app/settings" icon={<FaCog />} />
         )}
-        
+
         {/* Login Link - Goes back to landing page */}
-        <SidebarLink 
-          label="Back to Home" 
-          to="/" 
-          icon={<FaSignInAlt />}
-        />
+        <SidebarLink label="Back to Home" to="/" icon={<FaSignInAlt />} />
       </div>
     </aside>
   );

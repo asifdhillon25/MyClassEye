@@ -19,8 +19,10 @@ import StudentReports from "./pages/StudentReports";
 import MainLayout from "./layout/MainLayout";
 import Dashboard from "./pages/Dashboard";
 import AddTeacher from "./pages/AddTeacher";
-import StudentList from "./pages/StudentList";  
+import StudentList from "./pages/StudentList";
 import StudentProfile from "./pages/StudentProfile";
+import TeacherList from "./pages/TeacherList";
+
 export default function App() {
   const router = createBrowserRouter([
     // Public routes
@@ -36,7 +38,11 @@ export default function App() {
     // Protected routes (requires authentication)
     {
       path: "/app",
-      element: <ProtectedRoute><MainLayout /></ProtectedRoute>,
+      element: (
+        <ProtectedRoute>
+          <MainLayout />
+        </ProtectedRoute>
+      ),
       children: [
         // Role-specific dashboards
         { path: "student", element: <StudentDashboard /> },
@@ -49,6 +55,7 @@ export default function App() {
         { path: "manage-users", element: <UserManagement /> },
         { path: "settings", element: <SystemSettings /> },
         { path: "addteacher", element: <AddTeacher /> },
+        { path: "teachers", element: <TeacherList /> },
         { path: "students", element: <StudentList /> },
         { path: "students/:id", element: <StudentProfile /> },
 
@@ -58,7 +65,6 @@ export default function App() {
         { path: "addclass", element: <AddClass /> },
         { path: "attendance", element: <Attendance /> },
         { path: "reports", element: <StudentReports /> },
-
       ],
     },
   ]);

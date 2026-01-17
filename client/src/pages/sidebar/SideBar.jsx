@@ -124,21 +124,8 @@ export default function Sidebar({ isOpen, onToggle, currentRole = 'guest' }) {
               to="/app/students" 
               icon={<FaList />}
             />
-            <SidebarItem 
-              label="Student Profiles" 
-              to="/app/students/profiles" 
-              icon={<FaIdCard />}
-            />
-            <SidebarItem 
-              label="Search Students" 
-              to="/app/students/search" 
-              icon={<FaSearch />}
-            />
-            <SidebarItem 
-              label="Student Directory" 
-              to="/app/students/directory" 
-              icon={<FaUserFriends />}
-            />
+            
+            
           </>
         )}
         

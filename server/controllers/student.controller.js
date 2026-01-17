@@ -3,19 +3,9 @@ const bcrypt = require("bcryptjs");
 const Student = require("../models/student.model");
 const User = require("../models/user.model");
 const AppError = require("../utils/AppError");
+const generatePrefixedId = require("./helpers/generatePrefixedId");
 
-// Utility to generate next roll number
-async function generateRollNo() {
-  // Get the latest student
-  const lastStudent = await Student.findOne({}).sort({ created_at: -1 }).exec();
 
-  if (!lastStudent) return "E00001"; // First student
-
-  // Extract number from last roll_no
-  const lastNumber = parseInt(lastStudent.roll_no.slice(1)); // remove 'E'
-  const nextNumber = (lastNumber + 1).toString().padStart(5, "0"); // e.g., 00002
-  return `E${nextNumber}`;
-}
 
 // Utility to generate email based on roll_no
 function generateEmail(roll_no) {
@@ -31,7 +21,7 @@ async function createStudent(req, res, next) {
     }
 
     // 1. Generate roll_no & email
-    const roll_no = await generateRollNo();
+    const roll_no = await generatePrefixedId("student_roll_no", "S");
     const email = generateEmail(roll_no);
 
     // 2. Hash default password (roll_no)

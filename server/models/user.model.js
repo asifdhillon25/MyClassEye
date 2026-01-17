@@ -9,6 +9,14 @@ const userSchema = new mongoose.Schema({
     enum: ["student", "teacher", "admin", "super_admin"],
     required: true
   },
+  join_date: {
+    type: Date,
+    default: Date.now,  },
+  status: {
+    type: String,
+   
+    default: "active"
+  },
   linked_id: mongoose.Schema.Types.ObjectId, // points to Student/Teacher/Admin
 });
 

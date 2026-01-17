@@ -3,24 +3,9 @@ const Teacher = require("../models/teacher.model");
 const bcrypt = require("bcryptjs");
 const User = require("../models/user.model");
 const AppError = require("../utils/AppError");
+const generatePrefixedId = require("./helpers/generatePrefixedId");
 
-// Utility to generate next teacher ID (T00001)
-async function generateTeacherId() {
-  const lastTeacher = await Teacher.findOne({
-    teacher_id: { $exists: true },
-  })
-    .sort({ created_at: -1 })
-    .exec();
 
-  if (!lastTeacher || !lastTeacher.teacher_id) {
-    return "T00001";
-  }
-
-  const lastNumber = parseInt(lastTeacher.teacher_id.slice(1), 10);
-  const nextNumber = String(lastNumber + 1).padStart(5, "0");
-
-  return `T${nextNumber}`;
-}
 
 
 // Utility to generate teacher email
@@ -46,7 +31,7 @@ console.log(req.body);
     }
 
     // 1. Generate teacher_id & email
-    const teacher_id = await generateTeacherId();
+    const teacher_id = await generatePrefixedId("teacher_id", "T");
     const email = generateTeacherEmail(teacher_id);
 
     // 2. Hash default password (teacher_id)

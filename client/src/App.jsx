@@ -18,7 +18,9 @@ import Attendance from "./pages/Attendance";
 import StudentReports from "./pages/StudentReports";
 import MainLayout from "./layout/MainLayout";
 import Dashboard from "./pages/Dashboard";
-
+import AddTeacher from "./pages/AddTeacher";
+import StudentList from "./pages/StudentList";  
+import StudentProfile from "./pages/StudentProfile";
 export default function App() {
   const router = createBrowserRouter([
     // Public routes
@@ -46,6 +48,9 @@ export default function App() {
         // Admin-specific pages
         { path: "manage-users", element: <UserManagement /> },
         { path: "settings", element: <SystemSettings /> },
+        { path: "addteacher", element: <AddTeacher /> },
+        { path: "students", element: <StudentList /> },
+        { path: "students/:id", element: <StudentProfile /> },
 
         // Shared features
         { path: "addstudent", element: <AddStudent /> },
@@ -53,6 +58,7 @@ export default function App() {
         { path: "addclass", element: <AddClass /> },
         { path: "attendance", element: <Attendance /> },
         { path: "reports", element: <StudentReports /> },
+
       ],
     },
   ]);

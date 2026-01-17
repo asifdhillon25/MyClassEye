@@ -1,37 +1,95 @@
 // controllers/teacherController.js
 const Teacher = require("../models/teacher.model");
+const bcrypt = require("bcryptjs");
+const User = require("../models/user.model");
 const AppError = require("../utils/AppError");
+
+// Utility to generate next teacher ID (T00001)
+async function generateTeacherId() {
+  const lastTeacher = await Teacher.findOne({
+    teacher_id: { $exists: true },
+  })
+    .sort({ created_at: -1 })
+    .exec();
+
+  if (!lastTeacher || !lastTeacher.teacher_id) {
+    return "T00001";
+  }
+
+  const lastNumber = parseInt(lastTeacher.teacher_id.slice(1), 10);
+  const nextNumber = String(lastNumber + 1).padStart(5, "0");
+
+  return `T${nextNumber}`;
+}
+
+
+// Utility to generate teacher email
+function generateTeacherEmail(teacher_id) {
+  return `${teacher_id.toLowerCase()}@edu.pk`;
+}
+
 
 // Create a new teacher
 async function createTeacher(req, res, next) {
   try {
-    const { name, email, department, designation, phone, photo_url, classes_assigned } = req.body;
-
-    // Validate required fields
-    if (!name || !email || !department) {
-      return next(new AppError("Name, email, and department are required", 400));
-    }
-
-    // Check if email already exists
-    const existingTeacher = await Teacher.findOne({ email });
-    if (existingTeacher) {
-      return next(new AppError("Email already exists", 400));
-    }
-
-    // Create teacher
-    const newTeacher = await Teacher.create({
+    const {
       name,
+      department,
+      designation,
+      phone,
+     
+    } = req.body;
+console.log(req.body);
+    // Validate required fields
+    if (!name || !department) {
+      return next(new AppError("Name and department are required", 400));
+    }
+
+    // 1. Generate teacher_id & email
+    const teacher_id = await generateTeacherId();
+    const email = generateTeacherEmail(teacher_id);
+
+    // 2. Hash default password (teacher_id)
+    const password_hash = await bcrypt.hash(teacher_id, 12);
+
+    console.log("Generated:", { teacher_id, email, password_hash ,department,designation,phone  });
+
+    // 3. Create Teacher
+    const teacher = await Teacher.create({
+      name,
+      teacher_id,
       email,
       department,
       designation,
       phone,
-      photo_url,
-      classes_assigned,
+  
+     
+      status: "active",
     });
+
+    console.log("Teacher created:", teacher);
+
+    // 4. Create corresponding User
+    const user = await User.create({
+      username: teacher_id,
+      email,
+      password_hash,
+      role: "teacher",
+      linked_id: teacher._id,
+    });
+
+    console.log("Created teacher and user:", { teacher, user });
 
     res.status(201).json({
       status: "success",
-      data: { teacher: newTeacher },
+      data: {
+        teacher,
+        credentials: {
+          username: teacher_id,
+          email,
+          default_password: teacher_id, // return once, same as student
+        },
+      },
     });
   } catch (err) {
     next(err);

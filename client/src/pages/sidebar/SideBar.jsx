@@ -1,6 +1,5 @@
 import React from "react";
 import { Link, NavLink } from "react-router-dom";
-import useLogoutHandler from "../components/useLogoutHandler";
 import { 
   FaHome,
   FaTachometerAlt,
@@ -11,7 +10,10 @@ import {
   FaSearch,
   FaCog,
   FaSignInAlt,
-  FaUsers
+  FaUsers,
+  FaList,
+  FaIdCard,
+  FaUserFriends
 } from "react-icons/fa";
 
 export default function Sidebar({ isOpen, onToggle, currentRole = 'guest' }) {
@@ -88,6 +90,11 @@ export default function Sidebar({ isOpen, onToggle, currentRole = 'guest' }) {
               to="/app/settings" 
               icon={<FaCog />}
             />
+            <SidebarItem 
+              label="Add Teacher" 
+              to="/app/addteacher" 
+              icon={<FaChalkboardTeacher />}
+            />
           </>
         )}
         
@@ -107,17 +114,66 @@ export default function Sidebar({ isOpen, onToggle, currentRole = 'guest' }) {
               to="/app/addclass" 
               icon={<FaChalkboardTeacher />}
             />
+            
+            {/* Student Management Section */}
+            <div className="px-4 py-2 text-xs font-semibold text-light-textMuted dark:text-dark-textMuted uppercase tracking-wider">
+              Student Management
+            </div>
+            <SidebarItem 
+              label="All Students" 
+              to="/app/students" 
+              icon={<FaList />}
+            />
+            <SidebarItem 
+              label="Student Profiles" 
+              to="/app/students/profiles" 
+              icon={<FaIdCard />}
+            />
+            <SidebarItem 
+              label="Search Students" 
+              to="/app/students/search" 
+              icon={<FaSearch />}
+            />
+            <SidebarItem 
+              label="Student Directory" 
+              to="/app/students/directory" 
+              icon={<FaUserFriends />}
+            />
+          </>
+        )}
+        
+        {/* Student-specific features */}
+        {currentRole === 'student' && (
+          <>
+            <div className="px-4 py-2 text-xs font-semibold text-light-textMuted dark:text-dark-textMuted uppercase tracking-wider">
+              My Academics
+            </div>
+            <SidebarItem 
+              label="My Profile" 
+              to="/app/students/profile" 
+              icon={<FaIdCard />}
+            />
+            <SidebarItem 
+              label="My Classes" 
+              to="/app/student/classes" 
+              icon={<FaUserFriends />}
+            />
+            <SidebarItem 
+              label="My Attendance" 
+              to="/app/student/attendance" 
+              icon={<FaCalendarCheck />}
+            />
+            <SidebarItem 
+              label="My Reports" 
+              to="/app/student/reports" 
+              icon={<FaChartBar />}
+            />
           </>
         )}
         
         {/* Shared features (for all except maybe parent?) */}
         {(currentRole === 'admin' || currentRole === 'teacher' || currentRole === 'student') && (
           <>
-            <SidebarItem 
-              label="Search Students" 
-              to="/app/searchstudents" 
-              icon={<FaSearch />}
-            />
             <SidebarItem 
               label="Attendance" 
               to="/app/attendance" 
@@ -146,6 +202,11 @@ export default function Sidebar({ isOpen, onToggle, currentRole = 'guest' }) {
               label="Child's Reports" 
               to="/app/reports" 
               icon={<FaChartBar />}
+            />
+            <SidebarItem 
+              label="Child's Profile" 
+              to="/app/student/profile" 
+              icon={<FaIdCard />}
             />
           </>
         )}

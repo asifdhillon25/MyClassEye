@@ -82,7 +82,7 @@ async function getStudents(req, res, next) {
   try {
     const { status } = req.query;
     const filter = status ? { status } : {};
-    const students = await Student.find(filter).populate("classes_enrolled");
+    const students = await Student.find();
     res.status(200).json({
       status: "success",
       results: students.length,
@@ -96,9 +96,9 @@ async function getStudents(req, res, next) {
 // Get student by ID
 async function getStudentById(req, res, next) {
   try {
-    const student = await Student.findById(req.params.id).populate(
-      "classes_enrolled"
-    );
+    const id = req.params.id;
+    const student = await Student.findById(id);
+
     if (!student) return next(new AppError("Student not found", 404));
     res.status(200).json({ status: "success", data: { student } });
   } catch (err) {

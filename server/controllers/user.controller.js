@@ -2,6 +2,8 @@
 const User = require("../models/user.model");
 const AppError = require("../utils/AppError");
 const bcrypt = require("bcryptjs");
+
+
 async function createUser(req, res, next) {
   try {
     const { username, email, password, role, linked_id } = req.body;

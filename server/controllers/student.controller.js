@@ -157,6 +157,36 @@ async function getStudentsByDepartment(req, res, next) {
   }
 }
 
+// Update student's photo URL
+const updateStudentPhoto = async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    const { photo_url } = req.body;
+    console.log("Updating photo for student ID:", id, "with URL:", photo_url);
+
+    if (!photo_url) {
+      return next(new AppError("photo_url is required", 400));
+    }
+
+    const student = await Student.findByIdAndUpdate(
+      id,
+      { photo_url },
+      { new: true, runValidators: true }
+    );
+
+    if (!student) {
+      return next(new AppError("Student not found", 404));
+    }
+
+    res.status(200).json({
+      success: true,
+      data: student,
+    });
+  } catch (error) {
+    next(new AppError(error.message, 500));
+  }
+};
+
 module.exports = {
   createStudent,
   getStudents,
@@ -164,4 +194,5 @@ module.exports = {
   updateStudent,
   deleteStudent,
   getStudentsByDepartment,
+  updateStudentPhoto,
 };

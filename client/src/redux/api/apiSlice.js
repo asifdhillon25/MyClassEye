@@ -6,6 +6,6 @@ export const apiSlice = createApi({
     baseUrl: import.meta.env.VITE_API_BASE_URL + "/api",
     credentials: "include", // cookies always sent
   }),
-  tagTypes: ["Auth", "Students", "Teachers", "Users"],
+  tagTypes: ["Auth", "Students", "Teachers", "Users","Classes"],
   endpoints: () => ({}), // empty on purpose
 });

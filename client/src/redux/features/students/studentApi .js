@@ -43,6 +43,14 @@ export const studentApi = apiSlice.injectEndpoints({
       }),
       invalidatesTags: ["Students"],
     }),
+     updateStudentPhoto: builder.mutation({
+      query: ({ id, photo_url }) => ({
+        url: `/students/photo/${id}`,
+        method: "PATCH",
+        body: { photo_url },
+      }),
+      invalidatesTags: ["Students"], // re-fetch students if needed
+    }),
 
   }),
 });
@@ -53,4 +61,5 @@ export const {
   useAddStudentMutation,
   useUpdateStudentMutation,
   useDeleteStudentMutation,
+  useUpdateStudentPhotoMutation,
 } = studentApi;

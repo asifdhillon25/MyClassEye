@@ -6,7 +6,7 @@ const {
   getStudentById,
   updateStudent,
   deleteStudent,
-  getStudentsByDepartment,
+  getStudentsByDepartment,updateStudentPhoto,
 } = require("../controllers/student.controller");
 
 // Create a new student
@@ -26,5 +26,7 @@ router.delete("/:id", deleteStudent);
 
 // Get students by department
 router.get("/department/:department", getStudentsByDepartment);
+// Update student photo URL
+router.patch("/photo/:id", updateStudentPhoto);
 
 module.exports = router;

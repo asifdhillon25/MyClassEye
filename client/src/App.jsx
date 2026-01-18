@@ -21,7 +21,9 @@ import Dashboard from "./pages/Dashboard";
 import AddTeacher from "./pages/AddTeacher";
 import StudentList from "./pages/StudentList";
 import StudentProfile from "./pages/StudentProfile";
-import TeacherList from "./pages/TeacherList";
+import TeacherList from "./pages/TeacherList"; 
+import ClassManagement from "./pages/ClassManagement";    
+import AddStudentsToClass from "./pages/AddStudentsToClass";  
 
 export default function App() {
   const router = createBrowserRouter([
@@ -58,6 +60,7 @@ export default function App() {
         { path: "teachers", element: <TeacherList /> },
         { path: "students", element: <StudentList /> },
         { path: "students/:id", element: <StudentProfile /> },
+        { path: "classes", element: <ClassManagement /> },
 
         // Shared features
         { path: "addstudent", element: <AddStudent /> },
@@ -65,6 +68,7 @@ export default function App() {
         { path: "addclass", element: <AddClass /> },
         { path: "attendance", element: <Attendance /> },
         { path: "reports", element: <StudentReports /> },
+        { path: "addstudentstoclass/:id", element: <AddStudentsToClass /> },
       ],
     },
   ]);

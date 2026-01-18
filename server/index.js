@@ -22,12 +22,12 @@ app.use(
     origin: [
       "http://localhost:5173",
       "http://localhost:5174",
-      "http://192.168.0.110:5173",
+     "http://192.168.1.6:5173/"
     ], // your frontend URLs
     credentials: true, // ✅ must be true to send cookies
     methods: ["GET", "POST", "PUT", "DELETE"],
     allowedHeaders: ["Content-Type", "Authorization"],
-  })
+  }),
 );
 
 // =======================
@@ -44,6 +44,7 @@ app.use("/api/auth", require("./routes/auth.route"));
 app.use("/api/users", require("./routes/user.route"));
 app.use("/api/teachers", require("./routes/teacher.route"));
 app.use("/api/students", require("./routes/student.route"));
+app.use("/api/classes", require("./routes/class.route"));
 
 // =======================
 // Handle unknown routes (404)

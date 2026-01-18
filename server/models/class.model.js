@@ -22,7 +22,7 @@ const classSchema = new mongoose.Schema({
   students: [
     {
       type: mongoose.Schema.Types.ObjectId,
-      ref: "Student"
+      ref: "Students"
     }
   ],
   schedule: [
@@ -41,10 +41,7 @@ const classSchema = new mongoose.Schema({
   room: {
     type: String,  // e.g. "Room 204"
   },
-  camera: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: "Camera"  // optional link for AI monitoring
-  },
+ 
   created_at: {
     type: Date,
     default: Date.now

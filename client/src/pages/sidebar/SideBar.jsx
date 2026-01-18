@@ -92,6 +92,11 @@ export default function Sidebar({ isOpen, onToggle, currentRole = "guest" }) {
               icon={<FaChalkboardTeacher />}
             />
             <SidebarItem
+              label="Classes Management"
+              to="/app/classes"
+              icon={<FaChalkboardTeacher />}
+            />
+            <SidebarItem
               label="Add Teacher"
               to="/app/addteacher"
               icon={<FaChalkboardTeacher />}

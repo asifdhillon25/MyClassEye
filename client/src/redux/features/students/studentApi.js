@@ -2,7 +2,6 @@ import { apiSlice } from "../../api/apiSlice";
 
 export const studentApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
-
     // ✅ GET all students
     getStudents: builder.query({
       query: () => "/students",
@@ -27,7 +26,7 @@ export const studentApi = apiSlice.injectEndpoints({
 
     // ✅ UPDATE student
     updateStudent: builder.mutation({
-      query: ({ id, data }) => ({
+      query: ({ id, ...data }) => ({
         url: `/students/${id}`,
         method: "PUT",
         body: data,
@@ -43,7 +42,7 @@ export const studentApi = apiSlice.injectEndpoints({
       }),
       invalidatesTags: ["Students"],
     }),
-     updateStudentPhoto: builder.mutation({
+    updateStudentPhoto: builder.mutation({
       query: ({ id, photo_url }) => ({
         url: `/students/photo/${id}`,
         method: "PATCH",
@@ -51,7 +50,6 @@ export const studentApi = apiSlice.injectEndpoints({
       }),
       invalidatesTags: ["Students"], // re-fetch students if needed
     }),
-
   }),
 });
 

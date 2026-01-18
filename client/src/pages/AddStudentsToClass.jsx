@@ -9,47 +9,48 @@ import {
   FaCheck,
   FaUsers,
   FaBook,
-  FaSpinner
+  FaSpinner,
 } from "react-icons/fa";
 import {
   useGetClassByIdQuery,
-  useUpdateClassMutation
+  useUpdateClassMutation,
 } from "../redux/features/classes/classesApi";
-import { useGetStudentsQuery } from "../redux/features/students/studentApi ";
+import { useGetStudentsQuery } from "../redux/features/students/studentApi";
 
 const AddStudentsToClass = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-  
+
   // Fetch class details
   const { data: classData, isLoading: classLoading } = useGetClassByIdQuery(id);
   console.log("Class API response:", classData);
-  const { data: studentsData, isLoading: studentsLoading } = useGetStudentsQuery();
-  
-  
+  const { data: studentsData, isLoading: studentsLoading } =
+    useGetStudentsQuery();
+
   // Update class mutation
   const [updateClass] = useUpdateClassMutation();
-  
+
   // State
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedStudents, setSelectedStudents] = useState([]);
   const [message, setMessage] = useState({ type: "", text: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
-  
+
   // Current class
   const currentClass = classData?.data?.class || classData?.data || classData;
   // All students
-  const allStudents = studentsData?.data?.students || studentsData?.data || studentsData || [];
-  
+  const allStudents =
+    studentsData?.data?.students || studentsData?.data || studentsData || [];
+
   // Initialize selected students with current class students
   useEffect(() => {
     if (currentClass?.students) {
-      setSelectedStudents(currentClass.students.map(s => s._id || s));
+      setSelectedStudents(currentClass.students.map((s) => s._id || s));
     }
   }, [currentClass]);
-  
+
   // Filter students based on search
-  const filteredStudents = allStudents.filter(student => {
+  const filteredStudents = allStudents.filter((student) => {
     if (!student) return false;
     const searchLower = searchTerm.toLowerCase();
     return (
@@ -59,63 +60,65 @@ const AddStudentsToClass = () => {
       student.department?.toLowerCase().includes(searchLower)
     );
   });
-  
+
   // Toggle student selection
   const toggleStudentSelection = (studentId) => {
-    setSelectedStudents(prev => {
+    setSelectedStudents((prev) => {
       if (prev.includes(studentId)) {
-        return prev.filter(id => id !== studentId);
+        return prev.filter((id) => id !== studentId);
       } else {
         return [...prev, studentId];
       }
     });
   };
-  
+
   // Select all students
   const selectAllStudents = () => {
-    const allStudentIds = filteredStudents.map(student => student._id).filter(Boolean);
+    const allStudentIds = filteredStudents
+      .map((student) => student._id)
+      .filter(Boolean);
     setSelectedStudents(allStudentIds);
   };
-  
+
   // Deselect all students
   const deselectAllStudents = () => {
     setSelectedStudents([]);
   };
-  
+
   // Handle save
   const handleSave = async () => {
     if (!currentClass) return;
-    
+
     setIsSubmitting(true);
     setMessage({ type: "", text: "" });
-    
+
     try {
       await updateClass({
         id: currentClass._id,
-        data: { students: selectedStudents }
+        data: { students: selectedStudents },
       }).unwrap();
-      
+
       setMessage({
         type: "success",
-        text: `Successfully updated class with ${selectedStudents.length} students!`
+        text: `Successfully updated class with ${selectedStudents.length} students!`,
       });
-      
+
       // Navigate back after 2 seconds
       setTimeout(() => {
         navigate("/app/classes");
       }, 2000);
-      
     } catch (error) {
       console.error("Error updating class:", error);
       setMessage({
         type: "error",
-        text: error?.data?.message || "Failed to update class. Please try again."
+        text:
+          error?.data?.message || "Failed to update class. Please try again.",
       });
     } finally {
       setIsSubmitting(false);
     }
   };
-  
+
   // Loading states
   if (classLoading || studentsLoading) {
     return (
@@ -134,7 +137,7 @@ const AddStudentsToClass = () => {
       </div>
     );
   }
-  
+
   if (!currentClass) {
     return (
       <div className="min-h-screen p-4 md:p-6 bg-light-background dark:bg-dark-background">
@@ -157,7 +160,7 @@ const AddStudentsToClass = () => {
       </div>
     );
   }
-  
+
   return (
     <div className="min-h-screen p-4 md:p-6 bg-light-background dark:bg-dark-background">
       <div className="max-w-7xl mx-auto">
@@ -187,7 +190,7 @@ const AddStudentsToClass = () => {
                 </div>
               </div>
             </div>
-            
+
             <div className="flex items-center gap-3">
               <button
                 onClick={deselectAllStudents}
@@ -204,45 +207,53 @@ const AddStudentsToClass = () => {
             </div>
           </div>
         </div>
-        
+
         {/* Message */}
         {message.text && (
-          <div className={`mb-6 p-4 rounded-lg border ${
-            message.type === "success"
-              ? "bg-green-50 dark:bg-green-900/20 border-green-200 dark:border-green-800 text-green-800 dark:text-green-300"
-              : "bg-red-50 dark:bg-red-900/20 border-red-200 dark:border-red-800 text-red-800 dark:text-red-300"
-          }`}>
+          <div
+            className={`mb-6 p-4 rounded-lg border ${
+              message.type === "success"
+                ? "bg-green-50 dark:bg-green-900/20 border-green-200 dark:border-green-800 text-green-800 dark:text-green-300"
+                : "bg-red-50 dark:bg-red-900/20 border-red-200 dark:border-red-800 text-red-800 dark:text-red-300"
+            }`}
+          >
             <div className="flex items-center gap-2">
               <FaCheck className="w-4 h-4" />
               <span>{message.text}</span>
             </div>
           </div>
         )}
-        
+
         {/* Stats */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
           <div className="bg-light-surface dark:bg-dark-surface p-4 rounded-xl border border-light-border dark:border-dark-border">
-            <div className="text-sm text-light-textSecondary dark:text-dark-textSecondary">Total Students in System</div>
+            <div className="text-sm text-light-textSecondary dark:text-dark-textSecondary">
+              Total Students in System
+            </div>
             <div className="text-2xl font-bold text-light-textPrimary dark:text-dark-textPrimary mt-1">
               {allStudents.length}
             </div>
           </div>
-          
+
           <div className="bg-light-surface dark:bg-dark-surface p-4 rounded-xl border border-light-border dark:border-dark-border">
-            <div className="text-sm text-light-textSecondary dark:text-dark-textSecondary">Selected for Class</div>
+            <div className="text-sm text-light-textSecondary dark:text-dark-textSecondary">
+              Selected for Class
+            </div>
             <div className="text-2xl font-bold text-brand-teal mt-1">
               {selectedStudents.length}
             </div>
           </div>
-          
+
           <div className="bg-light-surface dark:bg-dark-surface p-4 rounded-xl border border-light-border dark:border-dark-border">
-            <div className="text-sm text-light-textSecondary dark:text-dark-textSecondary">Current Class Students</div>
+            <div className="text-sm text-light-textSecondary dark:text-dark-textSecondary">
+              Current Class Students
+            </div>
             <div className="text-2xl font-bold text-blue-500 mt-1">
               {currentClass.students?.length || 0}
             </div>
           </div>
         </div>
-        
+
         {/* Search Bar */}
         <div className="bg-light-surface dark:bg-dark-surface rounded-xl p-4 mb-6 shadow border border-light-border dark:border-dark-border">
           <div className="relative">
@@ -256,7 +267,7 @@ const AddStudentsToClass = () => {
             />
             {searchTerm && (
               <button
-                onClick={() => setSearchTerm('')}
+                onClick={() => setSearchTerm("")}
                 className="absolute right-3 top-1/2 transform -translate-y-1/2 p-1 text-light-textMuted dark:text-dark-textMuted hover:text-light-textPrimary dark:hover:text-dark-textPrimary rounded-full hover:bg-light-surfaceMuted dark:hover:bg-dark-surfaceMuted"
               >
                 ✕
@@ -264,12 +275,12 @@ const AddStudentsToClass = () => {
             )}
           </div>
         </div>
-        
+
         {/* Students Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
-          {filteredStudents.map(student => {
+          {filteredStudents.map((student) => {
             const isSelected = selectedStudents.includes(student._id);
-            
+
             return (
               <div
                 key={student._id}
@@ -282,9 +293,13 @@ const AddStudentsToClass = () => {
               >
                 <div className="flex items-start justify-between">
                   <div className="flex items-start gap-3">
-                    <div className={`p-2 rounded-lg ${
-                      isSelected ? "bg-brand-teal text-white" : "bg-light-surfaceMuted dark:bg-dark-surfaceMuted text-light-textMuted dark:text-dark-textMuted"
-                    }`}>
+                    <div
+                      className={`p-2 rounded-lg ${
+                        isSelected
+                          ? "bg-brand-teal text-white"
+                          : "bg-light-surfaceMuted dark:bg-dark-surfaceMuted text-light-textMuted dark:text-dark-textMuted"
+                      }`}
+                    >
                       <FaUserGraduate className="w-5 h-5" />
                     </div>
                     <div>
@@ -299,16 +314,18 @@ const AddStudentsToClass = () => {
                       </p>
                     </div>
                   </div>
-                  
-                  <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center ${
-                    isSelected
-                      ? "border-brand-teal bg-brand-teal"
-                      : "border-light-border dark:border-dark-border"
-                  }`}>
+
+                  <div
+                    className={`w-6 h-6 rounded-full border-2 flex items-center justify-center ${
+                      isSelected
+                        ? "border-brand-teal bg-brand-teal"
+                        : "border-light-border dark:border-dark-border"
+                    }`}
+                  >
                     {isSelected && <FaCheck className="w-3 h-3 text-white" />}
                   </div>
                 </div>
-                
+
                 {isSelected && (
                   <div className="mt-3 pt-3 border-t border-light-border dark:border-dark-border">
                     <span className="text-xs text-brand-teal font-medium">
@@ -319,7 +336,7 @@ const AddStudentsToClass = () => {
               </div>
             );
           })}
-          
+
           {filteredStudents.length === 0 && (
             <div className="col-span-full py-12 text-center">
               <div className="w-20 h-20 mx-auto mb-4 text-light-textMuted dark:text-dark-textMuted">
@@ -336,7 +353,7 @@ const AddStudentsToClass = () => {
             </div>
           )}
         </div>
-        
+
         {/* Action Buttons */}
         <div className="sticky bottom-6 bg-light-surface dark:bg-dark-surface rounded-xl p-6 border border-light-border dark:border-dark-border shadow-lg">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -348,7 +365,7 @@ const AddStudentsToClass = () => {
                 Ready to add to {currentClass.course_name}
               </div>
             </div>
-            
+
             <div className="flex gap-3">
               <button
                 onClick={() => navigate("/app/classes")}

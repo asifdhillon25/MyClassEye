@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useAddStudentMutation } from "../redux/features/students/studentApi ";
+import { useAddStudentMutation } from "../redux/features/students/studentApi";
 
 const AddStudent = () => {
   const [formData, setFormData] = useState({

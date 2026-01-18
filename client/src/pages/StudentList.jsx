@@ -1,31 +1,31 @@
-import React, { useState, useEffect } from 'react';
-import { useGetStudentsQuery } from '../redux/features/students/studentApi ';
-import StudentCard from '../pages/components/StudentCard';
-import LoadingSpinner from '../pages/common/LoadingSpinner';
-import ErrorMessage from '../pages/common/ErrorMessage';
+import React, { useState, useEffect } from "react";
+import { useGetStudentsQuery } from "../redux/features/students/studentApi";
+import StudentCard from "../pages/components/StudentCard";
+import LoadingSpinner from "../pages/common/LoadingSpinner";
+import ErrorMessage from "../pages/common/ErrorMessage";
 
 const StudentList = () => {
-const {
-  data,
-  isLoading,
-  isError,
-  error,
-} = useGetStudentsQuery();
+  const { data, isLoading, isError, error } = useGetStudentsQuery();
 
-const students = data?.data?.students ?? [];
+  const students = data?.data?.students ?? [];
   console.log("Fetched students:", students);
-  const [searchTerm, setSearchTerm] = useState('');
+  const [searchTerm, setSearchTerm] = useState("");
   const [filteredStudents, setFilteredStudents] = useState([]);
 
   // Filter students based on search term
   useEffect(() => {
     if (students && students.length > 0) {
-      const filtered = students.filter(student =>
-        student.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        student.department?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        student.designation?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        student.phone?.includes(searchTerm) ||
-        student.studentId?.toLowerCase().includes(searchTerm.toLowerCase())
+      const filtered = students.filter(
+        (student) =>
+          student.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+          student.department
+            ?.toLowerCase()
+            .includes(searchTerm.toLowerCase()) ||
+          student.designation
+            ?.toLowerCase()
+            .includes(searchTerm.toLowerCase()) ||
+          student.phone?.includes(searchTerm) ||
+          student.studentId?.toLowerCase().includes(searchTerm.toLowerCase()),
       );
       setFilteredStudents(filtered);
     }
@@ -58,8 +58,18 @@ const students = data?.data?.students ?? [];
           {/* Search Bar */}
           <div className="relative max-w-2xl">
             <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-              <svg className="w-5 h-5 text-light-textMuted dark:text-dark-textMuted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              <svg
+                className="w-5 h-5 text-light-textMuted dark:text-dark-textMuted"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                />
               </svg>
             </div>
             <input
@@ -71,11 +81,21 @@ const students = data?.data?.students ?? [];
             />
             {searchTerm && (
               <button
-                onClick={() => setSearchTerm('')}
+                onClick={() => setSearchTerm("")}
                 className="absolute inset-y-0 right-0 pr-3 flex items-center"
               >
-                <svg className="w-5 h-5 text-light-textMuted dark:text-dark-textMuted hover:text-light-textPrimary dark:hover:text-dark-textPrimary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                <svg
+                  className="w-5 h-5 text-light-textMuted dark:text-dark-textMuted hover:text-light-textPrimary dark:hover:text-dark-textPrimary"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M6 18L18 6M6 6l12 12"
+                  />
                 </svg>
               </button>
             )}
@@ -86,19 +106,31 @@ const students = data?.data?.students ?? [];
         {filteredStudents.length === 0 ? (
           <div className="text-center py-16">
             <div className="w-24 h-24 mx-auto mb-6 text-light-textMuted dark:text-dark-textMuted">
-              <svg className="w-full h-full" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+              <svg
+                className="w-full h-full"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={1.5}
+                  d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"
+                />
               </svg>
             </div>
             <h3 className="text-xl font-medium text-light-textPrimary dark:text-dark-textPrimary mb-2">
               No students found
             </h3>
             <p className="text-light-textSecondary dark:text-dark-textSecondary mb-6">
-              {searchTerm ? 'Try different search terms' : 'Add your first student to get started'}
+              {searchTerm
+                ? "Try different search terms"
+                : "Add your first student to get started"}
             </p>
             {searchTerm && (
               <button
-                onClick={() => setSearchTerm('')}
+                onClick={() => setSearchTerm("")}
                 className="px-4 py-2 bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg text-light-textPrimary dark:text-dark-textPrimary hover:bg-light-surfaceMuted dark:hover:bg-dark-surfaceMuted transition-colors"
               >
                 Clear search
@@ -121,11 +153,21 @@ const students = data?.data?.students ?? [];
             </div>
             <div className="flex items-center gap-4 text-sm">
               <button
-                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
                 className="flex items-center gap-1 text-brand-teal hover:text-brand-teal/80 transition-colors"
               >
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 11l7-7 7 7M5 19l7-7 7 7" />
+                <svg
+                  className="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M5 11l7-7 7 7M5 19l7-7 7 7"
+                  />
                 </svg>
                 Back to top
               </button>

@@ -1,13 +1,16 @@
 // StudentProfile.jsx (Updated)
-import React, { useState } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
-import { useGetStudentByIdQuery, useUpdateStudentMutation } from "../redux/features/students/studentApi ";
-import LoadingSpinner from '../pages/common/LoadingSpinner';
-import ErrorMessage from '../pages/common/ErrorMessage';
-import ImageUploadModal from '../pages/components/ImageUploadModal';
-import { 
-  FaCamera, 
-  FaEdit, 
+import React, { useState } from "react";
+import { useParams, Link, useNavigate } from "react-router-dom";
+import {
+  useGetStudentByIdQuery,
+  useUpdateStudentMutation,
+} from "../redux/features/students/studentApi";
+import LoadingSpinner from "../pages/common/LoadingSpinner";
+import ErrorMessage from "../pages/common/ErrorMessage";
+import ImageUploadModal from "../pages/components/ImageUploadModal";
+import {
+  FaCamera,
+  FaEdit,
   FaTrash,
   FaEnvelope,
   FaPhone,
@@ -16,45 +19,45 @@ import {
   FaCalendar,
   FaPrint,
   FaUser,
-  FaIdBadge
-} from 'react-icons/fa';
+  FaIdBadge,
+} from "react-icons/fa";
 
 const StudentProfile = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const { data, isLoading, isError, error } = useGetStudentByIdQuery(id);
   const student = data?.data?.student || data?.data || data;
-  
+
   const [updateStudent] = useUpdateStudentMutation();
   const [isUploadModalOpen, setIsUploadModalOpen] = useState(false);
 
   const handleDelete = async () => {
-    if (window.confirm('Are you sure you want to delete this student?')) {
+    if (window.confirm("Are you sure you want to delete this student?")) {
       try {
         await updateStudent({
           id,
-          data: { status: 'inactive' }
+          data: { status: "inactive" },
         }).unwrap();
-        navigate('/app/students');
+        navigate("/app/students");
       } catch (err) {
-        console.error('Failed to delete student:', err);
+        console.error("Failed to delete student:", err);
       }
     }
   };
 
   const handleImageUpdateSuccess = (newImageUrl) => {
     // The modal will handle closing and updating the UI
-    console.log('Profile picture updated:', newImageUrl);
+    console.log("Profile picture updated:", newImageUrl);
   };
 
   // Format date
   const formatDate = (dateString) => {
-    if (!dateString) return 'Not provided';
+    if (!dateString) return "Not provided";
     try {
-      return new Date(dateString).toLocaleDateString('en-US', {
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric'
+      return new Date(dateString).toLocaleDateString("en-US", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
       });
     } catch {
       return dateString;
@@ -74,8 +77,18 @@ const StudentProfile = () => {
             to="/app/students"
             className="inline-flex items-center gap-2 text-light-textSecondary dark:text-dark-textSecondary hover:text-light-textPrimary dark:hover:text-dark-textPrimary transition-colors"
           >
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+            <svg
+              className="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M10 19l-7-7m0 0l7-7m-7 7h18"
+              />
             </svg>
             Back to Students
           </Link>
@@ -96,7 +109,7 @@ const StudentProfile = () => {
                     />
                   ) : (
                     <div className="w-full h-full bg-gradient-to-br from-brand-teal to-brand-navy flex items-center justify-center text-white font-bold text-3xl">
-                      {student.name?.charAt(0) || 'S'}
+                      {student.name?.charAt(0) || "S"}
                     </div>
                   )}
                   <button
@@ -114,7 +127,7 @@ const StudentProfile = () => {
                   <FaCamera className="w-4 h-4" />
                 </button>
               </div>
-              
+
               {/* Basic Info */}
               <div className="flex-1">
                 <div className="flex flex-wrap items-center gap-3 mb-4">
@@ -125,31 +138,39 @@ const StudentProfile = () => {
                     Student
                   </span>
                 </div>
-                
+
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   <div className="flex items-center gap-2 text-light-textSecondary dark:text-dark-textSecondary">
                     <FaIdBadge className="w-4 h-4" />
-                    <span className="font-medium">{student.roll_no || 'No Roll Number'}</span>
+                    <span className="font-medium">
+                      {student.roll_no || "No Roll Number"}
+                    </span>
                   </div>
-                  
+
                   <div className="flex items-center gap-2 text-light-textSecondary dark:text-dark-textSecondary">
                     <FaEnvelope className="w-4 h-4" />
-                    <span className="font-medium">{student.email || 'No email'}</span>
+                    <span className="font-medium">
+                      {student.email || "No email"}
+                    </span>
                   </div>
-                  
+
                   <div className="flex items-center gap-2 text-light-textSecondary dark:text-dark-textSecondary">
                     <FaBuilding className="w-4 h-4" />
-                    <span className="font-medium">{student.department || 'No department'}</span>
+                    <span className="font-medium">
+                      {student.department || "No department"}
+                    </span>
                   </div>
-                  
+
                   <div className="flex items-center gap-2 text-light-textSecondary dark:text-dark-textSecondary">
                     <FaGraduationCap className="w-4 h-4" />
-                    <span className="font-medium">Year {student.year || 'N/A'}</span>
+                    <span className="font-medium">
+                      Year {student.year || "N/A"}
+                    </span>
                   </div>
                 </div>
               </div>
             </div>
-            
+
             {/* Action Buttons */}
             <div className="flex flex-wrap gap-3">
               <Link
@@ -181,25 +202,33 @@ const StudentProfile = () => {
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <p className="text-sm text-light-textSecondary dark:text-dark-textSecondary mb-2">Full Name</p>
+                  <p className="text-sm text-light-textSecondary dark:text-dark-textSecondary mb-2">
+                    Full Name
+                  </p>
                   <p className="text-lg font-medium text-light-textPrimary dark:text-dark-textPrimary">
-                    {student.name || 'Not provided'}
+                    {student.name || "Not provided"}
                   </p>
                 </div>
                 <div>
-                  <p className="text-sm text-light-textSecondary dark:text-dark-textSecondary mb-2">Email Address</p>
+                  <p className="text-sm text-light-textSecondary dark:text-dark-textSecondary mb-2">
+                    Email Address
+                  </p>
                   <p className="text-lg font-medium text-light-textPrimary dark:text-dark-textPrimary">
-                    {student.email || 'Not provided'}
+                    {student.email || "Not provided"}
                   </p>
                 </div>
                 <div>
-                  <p className="text-sm text-light-textSecondary dark:text-dark-textSecondary mb-2">Phone Number</p>
+                  <p className="text-sm text-light-textSecondary dark:text-dark-textSecondary mb-2">
+                    Phone Number
+                  </p>
                   <p className="text-lg font-medium text-light-textPrimary dark:text-dark-textPrimary">
-                    {student.phone || 'Not provided'}
+                    {student.phone || "Not provided"}
                   </p>
                 </div>
                 <div>
-                  <p className="text-sm text-light-textSecondary dark:text-dark-textSecondary mb-2">Date of Birth</p>
+                  <p className="text-sm text-light-textSecondary dark:text-dark-textSecondary mb-2">
+                    Date of Birth
+                  </p>
                   <p className="text-lg font-medium text-light-textPrimary dark:text-dark-textPrimary">
                     {formatDate(student.date_of_birth)}
                   </p>
@@ -215,27 +244,35 @@ const StudentProfile = () => {
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <p className="text-sm text-light-textSecondary dark:text-dark-textSecondary mb-2">Roll Number</p>
+                  <p className="text-sm text-light-textSecondary dark:text-dark-textSecondary mb-2">
+                    Roll Number
+                  </p>
                   <p className="text-lg font-medium text-light-textPrimary dark:text-dark-textPrimary">
-                    {student.roll_no || 'Not assigned'}
+                    {student.roll_no || "Not assigned"}
                   </p>
                 </div>
                 <div>
-                  <p className="text-sm text-light-textSecondary dark:text-dark-textSecondary mb-2">Department</p>
+                  <p className="text-sm text-light-textSecondary dark:text-dark-textSecondary mb-2">
+                    Department
+                  </p>
                   <p className="text-lg font-medium text-light-textPrimary dark:text-dark-textPrimary">
-                    {student.department || 'Not assigned'}
+                    {student.department || "Not assigned"}
                   </p>
                 </div>
                 <div>
-                  <p className="text-sm text-light-textSecondary dark:text-dark-textSecondary mb-2">Year</p>
+                  <p className="text-sm text-light-textSecondary dark:text-dark-textSecondary mb-2">
+                    Year
+                  </p>
                   <p className="text-lg font-medium text-light-textPrimary dark:text-dark-textPrimary">
-                    Year {student.year || 'N/A'}
+                    Year {student.year || "N/A"}
                   </p>
                 </div>
                 <div>
-                  <p className="text-sm text-light-textSecondary dark:text-dark-textSecondary mb-2">Semester</p>
+                  <p className="text-sm text-light-textSecondary dark:text-dark-textSecondary mb-2">
+                    Semester
+                  </p>
                   <p className="text-lg font-medium text-light-textPrimary dark:text-dark-textPrimary">
-                    {student.semester || 'Not specified'}
+                    {student.semester || "Not specified"}
                   </p>
                 </div>
               </div>
@@ -252,25 +289,33 @@ const StudentProfile = () => {
               </h3>
               <div className="space-y-4">
                 <div>
-                  <p className="text-sm text-light-textSecondary dark:text-dark-textSecondary mb-1">Enrollment Status</p>
+                  <p className="text-sm text-light-textSecondary dark:text-dark-textSecondary mb-1">
+                    Enrollment Status
+                  </p>
                   <div className="flex items-center gap-2">
-                    <span className={`px-2 py-1 text-xs rounded-full ${
-                      student.status === 'active' 
-                        ? 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300'
-                        : 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300'
-                    }`}>
-                      {student.status === 'active' ? 'Active' : 'Inactive'}
+                    <span
+                      className={`px-2 py-1 text-xs rounded-full ${
+                        student.status === "active"
+                          ? "bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300"
+                          : "bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300"
+                      }`}
+                    >
+                      {student.status === "active" ? "Active" : "Inactive"}
                     </span>
                   </div>
                 </div>
                 <div>
-                  <p className="text-sm text-light-textSecondary dark:text-dark-textSecondary mb-1">Enrollment Date</p>
+                  <p className="text-sm text-light-textSecondary dark:text-dark-textSecondary mb-1">
+                    Enrollment Date
+                  </p>
                   <p className="font-medium text-light-textPrimary dark:text-dark-textPrimary">
                     {formatDate(student.created_at)}
                   </p>
                 </div>
                 <div>
-                  <p className="text-sm text-light-textSecondary dark:text-dark-textSecondary mb-1">Last Updated</p>
+                  <p className="text-sm text-light-textSecondary dark:text-dark-textSecondary mb-1">
+                    Last Updated
+                  </p>
                   <p className="font-medium text-light-textPrimary dark:text-dark-textPrimary">
                     {formatDate(student.updated_at)}
                   </p>
@@ -284,7 +329,7 @@ const StudentProfile = () => {
                 Quick Actions
               </h3>
               <div className="space-y-3">
-                <button 
+                <button
                   onClick={() => setIsUploadModalOpen(true)}
                   className="w-full px-4 py-3 bg-light-surface dark:bg-dark-surface rounded-lg border border-light-border dark:border-dark-border text-light-textPrimary dark:text-dark-textPrimary hover:bg-light-background dark:hover:bg-dark-background transition-colors flex items-center justify-between"
                 >

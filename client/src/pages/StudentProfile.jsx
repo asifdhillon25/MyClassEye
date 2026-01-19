@@ -8,6 +8,7 @@ import {
 import LoadingSpinner from "../pages/common/LoadingSpinner";
 import ErrorMessage from "../pages/common/ErrorMessage";
 import ImageUploadModal from "../pages/components/ImageUploadModal";
+import StudentEmbeddingsModal from "../pages/components/StudentEmbeddingsModal"; // New component
 import {
   FaCamera,
   FaEdit,
@@ -20,6 +21,9 @@ import {
   FaPrint,
   FaUser,
   FaIdBadge,
+  FaBrain,
+  FaUpload,
+  FaImage,
 } from "react-icons/fa";
 
 const StudentProfile = () => {
@@ -30,6 +34,7 @@ const StudentProfile = () => {
 
   const [updateStudent] = useUpdateStudentMutation();
   const [isUploadModalOpen, setIsUploadModalOpen] = useState(false);
+  const [isEmbeddingsModalOpen, setIsEmbeddingsModalOpen] = useState(false); // New state
 
   const handleDelete = async () => {
     if (window.confirm("Are you sure you want to delete this student?")) {
@@ -48,6 +53,11 @@ const StudentProfile = () => {
   const handleImageUpdateSuccess = (newImageUrl) => {
     // The modal will handle closing and updating the UI
     console.log("Profile picture updated:", newImageUrl);
+  };
+
+  const handleEmbeddingsSuccess = (result) => {
+    console.log("Student embeddings created successfully:", result);
+    // You can add a toast notification here
   };
 
   // Format date
@@ -137,6 +147,13 @@ const StudentProfile = () => {
                   <span className="px-3 py-1.5 bg-light-accentSoft dark:bg-dark-accentSoft text-brand-teal dark:text-brand-teal rounded-lg text-sm font-medium">
                     Student
                   </span>
+                  {/* Embeddings Status Badge */}
+                  {student.has_embeddings && (
+                    <span className="px-3 py-1.5 bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-300 rounded-lg text-sm font-medium flex items-center gap-2">
+                      <FaBrain className="w-3 h-3" />
+                      Face ID Enabled
+                    </span>
+                  )}
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -173,6 +190,13 @@ const StudentProfile = () => {
 
             {/* Action Buttons */}
             <div className="flex flex-wrap gap-3">
+              <button
+                onClick={() => setIsEmbeddingsModalOpen(true)}
+                className="px-4 py-2 bg-gradient-to-r from-brand-navy to-brand-teal text-white rounded-lg hover:opacity-90 transition-opacity flex items-center gap-2 shadow-md"
+              >
+                <FaBrain className="w-4 h-4" />
+                Add Student Embeddings
+              </button>
               <Link
                 to={`/app/students/edit/${student._id}`}
                 className="px-4 py-2 bg-light-surfaceMuted dark:bg-dark-surfaceMuted border border-light-border dark:border-dark-border rounded-lg text-light-textPrimary dark:text-dark-textPrimary hover:bg-light-background dark:hover:bg-dark-background transition-colors flex items-center gap-2"
@@ -304,6 +328,24 @@ const StudentProfile = () => {
                     </span>
                   </div>
                 </div>
+                {/* Face Recognition Status */}
+                <div>
+                  <p className="text-sm text-light-textSecondary dark:text-dark-textSecondary mb-1">
+                    Face Recognition
+                  </p>
+                  <div className="flex items-center gap-2">
+                    <span
+                      className={`px-2 py-1 text-xs rounded-full flex items-center gap-1 ${
+                        student.has_embeddings
+                          ? "bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300"
+                          : "bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300"
+                      }`}
+                    >
+                      <FaBrain className="w-3 h-3" />
+                      {student.has_embeddings ? "Configured" : "Not Configured"}
+                    </span>
+                  </div>
+                </div>
                 <div>
                   <p className="text-sm text-light-textSecondary dark:text-dark-textSecondary mb-1">
                     Enrollment Date
@@ -329,6 +371,16 @@ const StudentProfile = () => {
                 Quick Actions
               </h3>
               <div className="space-y-3">
+                <button
+                  onClick={() => setIsEmbeddingsModalOpen(true)}
+                  className="w-full px-4 py-3 bg-gradient-to-r from-brand-navy/10 to-brand-teal/10 dark:from-brand-navy/20 dark:to-brand-teal/20 border border-brand-navy/20 dark:border-brand-teal/20 rounded-lg text-light-textPrimary dark:text-dark-textPrimary hover:from-brand-navy/20 hover:to-brand-teal/20 dark:hover:from-brand-navy/30 dark:hover:to-brand-teal/30 transition-all flex items-center justify-between"
+                >
+                  <span className="flex items-center gap-2">
+                    <FaBrain className="w-4 h-4 text-brand-navy dark:text-brand-teal" />
+                    Configure Face ID
+                  </span>
+                  <FaUpload className="w-4 h-4 text-brand-teal" />
+                </button>
                 <button
                   onClick={() => setIsUploadModalOpen(true)}
                   className="w-full px-4 py-3 bg-light-surface dark:bg-dark-surface rounded-lg border border-light-border dark:border-dark-border text-light-textPrimary dark:text-dark-textPrimary hover:bg-light-background dark:hover:bg-dark-background transition-colors flex items-center justify-between"
@@ -356,6 +408,14 @@ const StudentProfile = () => {
         isOpen={isUploadModalOpen}
         onClose={() => setIsUploadModalOpen(false)}
         onSuccess={handleImageUpdateSuccess}
+      />
+
+      {/* Student Embeddings Modal */}
+      <StudentEmbeddingsModal
+        student={student}
+        isOpen={isEmbeddingsModalOpen}
+        onClose={() => setIsEmbeddingsModalOpen(false)}
+        onSuccess={handleEmbeddingsSuccess}
       />
     </div>
   );

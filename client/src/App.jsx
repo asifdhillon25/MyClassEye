@@ -14,7 +14,6 @@ import SystemSettings from "./pages/SystemSettings";
 import AddStudent from "./pages/AddStudent";
 import SearchStudents from "./pages/SearchStudents";
 import AddClass from "./pages/AddClass";
-import Attendance from "./pages/Attendance";
 import StudentReports from "./pages/StudentReports";
 import MainLayout from "./layout/MainLayout";
 import Dashboard from "./pages/Dashboard";
@@ -25,6 +24,7 @@ import TeacherList from "./pages/TeacherList";
 import ClassManagement from "./pages/ClassManagement";
 import AddStudentsToClass from "./pages/AddStudentsToClass";
 import EditStudentProfile from "./pages/EditStudentProfile";
+import Attendance from "./pages/Attendance";
 
 export default function App() {
   const router = createBrowserRouter([
@@ -68,7 +68,7 @@ export default function App() {
         { path: "addstudent", element: <AddStudent /> },
         { path: "searchstudents", element: <SearchStudents /> },
         { path: "addclass", element: <AddClass /> },
-        { path: "attendance", element: <Attendance /> },
+        { path: "attendance/:id", element: <Attendance /> },
         { path: "reports", element: <StudentReports /> },
         { path: "addstudentstoclass/:id", element: <AddStudentsToClass /> },
       ],

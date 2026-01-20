@@ -67,6 +67,20 @@ app.get("/", (req, res) => {
   res.send("🚀 Server is up and running!");
 });
 
+
+
+
+const migrateStudents = require("./migration/migrateStudents");
+
+ 
+
+
+
+
+
+
+
+
 // ======================= 
 // API Routes
 // =======================
@@ -76,6 +90,10 @@ app.use("/api/teachers", require("./routes/teacher.route"));
 app.use("/api/students", require("./routes/student.route"));
 app.use("/api/classes", require("./routes/class.route"));
 app.use("/api/upload", require("./routes/upload.routes"));
+
+
+// In your Express app setup
+app.use("/api/attendance", require("./routes/attendance.routes"));
 
 // =======================
 // Handle unknown routes (404)
@@ -96,6 +114,7 @@ const PORT = process.env.PORT || 3000;
 
 connectDB()
   .then(() => {
+     
     app.listen(PORT, () => {
       console.log(`✅ Server running on port ${PORT}`);
       console.log(`✅ CORS enabled for: ${[
@@ -111,3 +130,6 @@ connectDB()
     console.error("❌ Failed to connect to database:", err);
     process.exit(1);
   });
+
+
+  

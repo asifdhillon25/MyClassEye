@@ -5,7 +5,7 @@ import { useGenerateEmbeddingsMutation } from "../../redux/features/imgBB/imgbbA
 
 const StudentEmbeddingsModal = ({ student, isOpen, onClose, onSuccess }) => {
   const [uploadedImages, setUploadedImages] = useState([]);
-  const [isUploading, setIsUploading] = useState(false);
+  const [isUploading, setIsUploading] = useState(false)
   const [uploadProgress, setUploadProgress] = useState(0);
   const [error, setError] = useState(null);
   const [successMessage, setSuccessMessage] = useState(null);

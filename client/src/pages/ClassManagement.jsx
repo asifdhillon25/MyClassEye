@@ -430,6 +430,15 @@ const ClassManagement = () => {
                       {/* Actions */}
                       <td className="px-4 md:px-6 py-4">
                         <div className="flex flex-col sm:flex-row gap-2">
+                          {/* Attendance Button - NEW */}
+                          <Link
+                            to={`/app/attendance/${cls._id}`}
+                            className="inline-flex items-center justify-center gap-1 px-3 py-1.5 text-xs bg-gradient-to-r from-brand-navy to-brand-teal text-white rounded-lg hover:opacity-90 transition-opacity min-w-[85px]"
+                          >
+                            <FaCalendar className="w-3 h-3" />
+                            Attendance
+                          </Link>
+                          
                           <Link
                             to={`/app/classes/${cls._id}/edit`}
                             className="inline-flex items-center gap-1 px-3 py-1.5 text-xs bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg text-light-textPrimary dark:text-dark-textPrimary hover:bg-light-surfaceMuted dark:hover:bg-dark-surfaceMuted transition-colors"

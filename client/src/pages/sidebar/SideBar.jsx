@@ -91,11 +91,7 @@ export default function Sidebar({ isOpen, onToggle, currentRole = "guest" }) {
               to="/app/teachers"
               icon={<FaChalkboardTeacher />}
             />
-            <SidebarItem
-              label="Classes Management"
-              to="/app/classes"
-              icon={<FaChalkboardTeacher />}
-            />
+           
             <SidebarItem
               label="Add Teacher"
               to="/app/addteacher"
@@ -114,6 +110,11 @@ export default function Sidebar({ isOpen, onToggle, currentRole = "guest" }) {
               label="Add Student"
               to="/app/addstudent"
               icon={<FaUserGraduate />}
+            />
+             <SidebarItem
+              label="Classes Management"
+              to="/app/classes"
+              icon={<FaChalkboardTeacher />}
             />
             <SidebarItem
               label="Add Class"

@@ -90,6 +90,8 @@ app.use("/api/teachers", require("./routes/teacher.route"));
 app.use("/api/students", require("./routes/student.route"));
 app.use("/api/classes", require("./routes/class.route"));
 app.use("/api/upload", require("./routes/upload.routes"));
+app.use("/api/dashboard", require("./routes/dashboard.routes"));
+
 
 
 // In your Express app setup

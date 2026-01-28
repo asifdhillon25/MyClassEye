@@ -31,7 +31,7 @@ try:
     from ultralytics import YOLO
     try:
         # Load your trained YOLOv5 face detection model
-        yolo_model = YOLO("firstmodel.pt")  # Change to your model path
+        yolo_model = YOLO("classeye.pt")  # Change to your model path
         YOLO_MODEL_AVAILABLE = True
         logger.info("✅ YOLOv5 model loaded successfully")
     except Exception as e:
@@ -287,3 +287,4 @@ async def health_check():
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run(app, host="0.0.0.0", port=8000)
+#uvicorn app:app --reload --port 8000

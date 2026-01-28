@@ -41,15 +41,15 @@ const studentSchema = new mongoose.Schema({
    face_embedding: {
     type: [Number], // This expects a 1D array of numbers
     default: [],
-    validate: {
-      validator: function(v) {
-        // Validate that it's a 1D array of numbers
-        return Array.isArray(v) && 
-               v.every(item => typeof item === 'number') &&
-               v.length === 512; // Ensure it's exactly 512 dimensions
-      },
-      message: 'Face embedding must be a 512-dimensional array of numbers'
-    }
+    // validate: {
+    //   validator: function(v) {
+    //     // Validate that it's a 1D array of numbers
+    //     return Array.isArray(v) && 
+    //            v.every(item => typeof item === 'number') &&
+    //            v.length === 512; // Ensure it's exactly 512 dimensions
+    //   },
+    //   message: 'Face embedding must be a 512-dimensional array of numbers'
+    // }
   },
   has_embeddings: {
     type: Boolean,

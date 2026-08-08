@@ -1,5 +1,7 @@
 # 👁️ ClassEye — AI Smart Attendance & Classroom Analytics Platform
 
+# Selected in top 5 out of 160+ FYP Projects
+
 <p align="center">
   <img src="YOUR_SCREENSHOT_LINK_HERE" width="100%" />
 </p>
@@ -153,7 +155,7 @@ npm run dev
 Full-Stack AI Developer focused on Computer Vision, Intelligent Systems, and scalable AI-powered software engineering.
 
 * 🌐 Portfolio: https://my-portfolio25-web25.vercel.app/
-* 💼 LinkedIn: https://www.linkedin.com/in/muhammad-asif-484860372/
+* 💼 LinkedIn: https://www.linkedin.com/in/muhammad-asif-dhillon/
 * 🐙 GitHub: https://github.com/asifdhillon25
 
 ---
